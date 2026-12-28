@@ -2,7 +2,7 @@
 
 Sitio corporativo para una empresa de limpieza y mantenimiento en Suiza. La primera versión contempla catálogo, trabajos, páginas corporativas en español y alemán y cotizaciones por WhatsApp.
 
-La base técnica utiliza Next.js, Payload CMS y PostgreSQL. El panel en español está en `/admin`. El alcance editorial y las páginas públicas están descritos en [los requisitos](docs/requirements.md).
+La base técnica utiliza Next.js, Payload CMS y PostgreSQL. El panel en español está en `/gestion-magie`. El alcance editorial y las páginas públicas están descritos en [los requisitos](docs/requirements.md).
 
 ## Arranque local en Windows
 
@@ -21,7 +21,7 @@ Requisitos: Docker Desktop, Git, npm y Node.js compatible con `package.json` (22
    npm.cmd run dev
    ```
 
-3. Abre [el panel local](http://localhost:3000/admin) y crea tu cuenta de Administrador desde el formulario inicial.
+3. Abre [el panel local](http://localhost:3000/gestion-magie) y crea tu cuenta de Administrador desde el formulario inicial.
 
 PostgreSQL escucha en `127.0.0.1:5433`. Docker conserva los datos en un volumen local al detener e iniciar el servicio. Mantén los valores de `.env.local` para volver a conectar con la base existente.
 
@@ -34,7 +34,7 @@ Payload guarda las imágenes cargadas desde el administrador en `media/` por def
 1. En **AWS Amplify Gen 3**, crea la aplicación `magie-prueba-dev` con el plan **Basic**. Conecta el repositorio y elige la rama Git `prueba-dev`. Mantén `amplify.jsonc` como configuración de compilación.
 2. Marca **Add a database and authentication**. Si ya creaste la aplicación sin backend, puedes agregarlo con `aws amplifygen3 app edit --app magie-prueba-dev --backend add --region us-east-1`. Usa la región y el nombre reales de tu aplicación.
 3. Agrega `PAYLOAD_SECRET` como secreto de Amplify para el entorno donde se despliega la rama. Genera un valor nuevo y mantenlo estable entre despliegues. Para generar uno en local, ejecuta `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
-4. Despliega `prueba-dev`. Amplify proporciona los datos de conexión del backend al servidor. El conector de AWS obtiene los tokens de PostgreSQL y renueva las credenciales para conexiones nuevas. En local, Payload sigue leyendo `DATABASE_URL`. Los usuarios de `/admin` se gestionan desde Payload.
+4. Despliega `prueba-dev`. Amplify proporciona los datos de conexión del backend al servidor. El conector de AWS obtiene los tokens de PostgreSQL y renueva las credenciales para conexiones nuevas. En local, Payload sigue leyendo `DATABASE_URL`. Los usuarios de `/gestion-magie` se gestionan desde Payload.
 5. Si necesitas fijar el origen, configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS de Amplify y vuelve a desplegar. La app usa `AMPLIFY_APP_URL` como origen cuando AWS la proporciona y no hay un valor explícito.
 
 ### Enviar correos de recuperación de Payload
@@ -45,7 +45,7 @@ Vuelve a desplegar y prueba **¿Olvidaste tu contraseña?** con una cuenta admin
 
 ### Llevar los datos locales a Amplify
 
-Usa AWS CLI v2 con el comando `amplifygen3`, Docker y los clientes de PostgreSQL 17 o posteriores (`psql` y `pg_restore`). Haz la primera restauración sobre una base de pruebas nueva. Si el primer despliegue ya está listo y el esquema todavía está vacío, espera para crear usuarios en `/admin` hasta terminar la importación.
+Usa AWS CLI v2 con el comando `amplifygen3`, Docker y los clientes de PostgreSQL 17 o posteriores (`psql` y `pg_restore`). Haz la primera restauración sobre una base de pruebas nueva. Si el primer despliegue ya está listo y el esquema todavía está vacío, espera para crear usuarios en `/gestion-magie` hasta terminar la importación.
 
 Desde PowerShell en el proyecto, genera un respaldo de la base local fuera del repositorio. El archivo incluye usuarios y hashes de contraseñas, así que guárdalo en un lugar privado.
 
@@ -77,7 +77,7 @@ try {
 }
 ```
 
-El respaldo lleva el esquema de Payload y su historial de migraciones. Para este primer traslado, restaura el respaldo en la base vacía antes de intentar inicializar las tablas. Después, comprueba `/admin`, los cuatro idiomas y las páginas de Servicios y Sobre nosotros desde la URL de Amplify.
+El respaldo lleva el esquema de Payload y su historial de migraciones. Para este primer traslado, restaura el respaldo en la base vacía antes de intentar inicializar las tablas. Después, comprueba `/gestion-magie`, los cuatro idiomas y las páginas de Servicios y Sobre nosotros desde la URL de Amplify.
 
 En `magie-prueba-dev`, Payload guarda y lee las fotos de la colección Media en `magie_preview.images` en PostgreSQL usando el nombre de archivo. El esquema queda fuera de la API pública de datos de Amplify. El sitio sigue aplicando los controles de acceso de cada ruta. Los videos de portada gestionados en la colección de videos requieren su propio almacenamiento persistente.
 

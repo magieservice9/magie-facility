@@ -32,7 +32,7 @@ npm.cmd run dev
 6. La vinculación de Inicio y las páginas al menú.
 7. La generación del mapa de componentes del administrador.
 
-Abre la web en http://127.0.0.1:3000/es y el panel en http://127.0.0.1:3000/admin. Cada desarrollador conserva o crea su propia cuenta de administrador.
+Abre la web en http://127.0.0.1:3000/es y el panel en http://127.0.0.1:3000/gestion-magie. Cada desarrollador conserva o crea su propia cuenta de administrador.
 
 ## Qué contenido está incluido
 

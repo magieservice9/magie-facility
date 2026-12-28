@@ -13,8 +13,8 @@ import type { PayloadRequest } from 'payload'
 
 import styles from './admin-dashboard.module.css'
 
-const collections = '/admin/collections'
-const globals = '/admin/globals'
+const collections = '/gestion-magie/collections'
+const globals = '/gestion-magie/globals'
 
 const tasks = [
   {

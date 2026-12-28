@@ -8,7 +8,7 @@
 - `/es/contacto` / `/de/kontakt` — contacto
 - `/es/privacidad` y equivalente — privacidad
 - `/es/aviso-legal` y equivalente — aviso legal
-- `/admin` — panel privado Payload
+- `/gestion-magie` — panel privado Payload
 
 **Nota:** las carpetas fuente demostrativas usan segmentos en español. Las rutas alemanas finales exigirán una estrategia de mapeo (`rewrites` o segmentos dinámicos), que se definirá durante el arranque de Next.js. No asumir que estas URL ya funcionan.
 

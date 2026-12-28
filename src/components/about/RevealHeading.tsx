@@ -41,7 +41,7 @@ export default function RevealHeading({ as: Heading, id, className, value, accen
   ));
 
   return (
-    <Heading ref={headingRef} id={id} className={className} style={accent !== undefined ? { whiteSpace: "pre-line" } : undefined} aria-label={accent ? `${value} ${accent}` : value} data-reveal={variant === "about" ? "heading" : undefined} data-site-reveal={variant === "site" ? "heading" : undefined}>
+    <Heading ref={headingRef} id={id} className={className} style={accent !== undefined ? { whiteSpace: "pre-line" } : undefined} aria-label={accent ? `${value} ${accent}` : value} data-reveal={variant === "about" ? "heading" : undefined} data-site-reveal={variant === "site" ? "heading" : undefined} data-site-motion={variant === "site" ? "pending" : undefined}>
       {accent !== undefined ? <><span>{words(value)}</span>{accent && <em>{words(accent)}</em>}</> : words(value)}
     </Heading>
   );

@@ -10,7 +10,7 @@ export const recordCollections = {
 export function isRecordAdminHref(value: unknown): value is string {
   return (
     typeof value === 'string' &&
-    /^\/admin\/collections\/(services|projects|pages|service-categories)\/[1-9]\d*\?locale=(es|de|fr|it)$/.test(
+    /^\/gestion-magie\/collections\/(services|projects|pages|service-categories)\/[1-9]\d*\?locale=(es|de|fr|it)$/.test(
       value,
     )
   )

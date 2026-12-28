@@ -6,18 +6,19 @@ import {
   recordClientData,
 } from '../src/lib/record-visual-editor'
 for (const href of [
-  '/admin/collections/services/2?locale=es',
-  '/admin/collections/projects/5?locale=de',
-  '/admin/collections/pages/4?locale=fr',
-  '/admin/collections/service-categories/1?locale=it',
+  '/gestion-magie/collections/services/2?locale=es',
+  '/gestion-magie/collections/projects/5?locale=de',
+  '/gestion-magie/collections/pages/4?locale=fr',
+  '/gestion-magie/collections/service-categories/1?locale=it',
 ])
   assert.equal(isRecordAdminHref(href), true, href)
 for (const href of [
-  'https://example.com/admin/collections/projects/5?locale=es',
-  '/admin/collections/users/1?locale=es',
-  '/admin/collections/projects/0?locale=es',
-  '/admin/collections/projects/01?locale=es',
-  '/admin/collections/projects/1?locale=es&redirect=https://example.com',
+  '/admin/collections/services/2?locale=es',
+  'https://example.com/gestion-magie/collections/projects/5?locale=es',
+  '/gestion-magie/collections/users/1?locale=es',
+  '/gestion-magie/collections/projects/0?locale=es',
+  '/gestion-magie/collections/projects/01?locale=es',
+  '/gestion-magie/collections/projects/1?locale=es&redirect=https://example.com',
   'javascript:alert(1)',
   null,
   {},

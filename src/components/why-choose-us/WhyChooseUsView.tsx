@@ -121,7 +121,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
     return controls
       ? <InlineVisualText key={path} {...{path,value,label,as,id}} className={textClass} editable={controls.editable} onChange={controls.onChange} />
       : as === "h1" ? <RevealHeading as="h1" id={id} className={textClass} value={value} variant="site" />
-      : createElement(as, {className: textClass, id, 'data-site-reveal': path === "whyChooseUs.intro" ? "after-title" : undefined}, value);
+      : createElement(as, {className: textClass, id, 'data-site-reveal': path === "whyChooseUs.intro" ? "after-title" : undefined, 'data-site-motion': path === "whyChooseUs.intro" ? "pending" : undefined}, value);
   };
   return (
     <div className="why-page">
@@ -153,7 +153,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             aria-labelledby="why-benefits-title"
           >
             <div className="why-container">
-              <div className="why-section-heading" data-site-reveal="up">
+              <div className="why-section-heading" data-site-reveal="up" data-site-motion="pending">
                 <p className="why-eyebrow">
                   <span />
                   MAGIE FACILITY SERVICE C&amp;D
@@ -163,7 +163,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               </div>
               <div className="why-benefit-grid">
                 {benefits.map((item, index) => (
-                  <article className="why-benefit why-benefit-card" key={item.id || index} data-site-reveal="stagger">
+                  <article className="why-benefit why-benefit-card" key={item.id || index} data-site-reveal="stagger" data-site-motion="pending">
                     <div className="why-benefit-top">
                       <span className="why-icon" aria-hidden="true">
                         <SiteIcon name={benefitIcons[item.icon || 'calidad'] || 'badge-check'} />
@@ -183,7 +183,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             className="why-process why-container"
             aria-labelledby="why-process-title"
           >
-            <div className="why-process-intro" data-site-reveal="up">
+            <div className="why-process-intro" data-site-reveal="up" data-site-motion="pending">
               <p className="why-eyebrow">
                 <span />
                 {t.next}
@@ -193,7 +193,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             </div>
             <ol className="why-steps why-timeline">
               {steps.map((item, index) => (
-                <li key={item.id || index} data-site-reveal="stagger">
+                <li key={item.id || index} data-site-reveal="stagger" data-site-motion="pending">
                   <span className="why-step-marker" aria-hidden="true">
                     <SiteIcon name={processIcons[index] || 'clipboard-check'} />
                     <span className="why-step-count">{String(index + 1).padStart(2, "0")}</span>
@@ -213,7 +213,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             className="why-commitments why-container"
             aria-labelledby="why-commitments-title"
           >
-            <div className="why-commitment-panel" data-site-reveal="up">
+            <div className="why-commitment-panel" data-site-reveal="up" data-site-motion="pending">
               <div>
                 <p className="why-eyebrow">
                   <span />
@@ -235,7 +235,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
         )}
 
         {page.content && (
-          <section className="why-editorial why-container" data-site-reveal="fade">
+          <section className="why-editorial why-container" data-site-reveal="fade" data-site-motion="pending">
             {editorial}
           </section>
         )}
@@ -246,7 +246,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
         )}
 
         <section className="why-cta" aria-labelledby="why-cta-title">
-          <div className="why-container" data-site-reveal="up">
+          <div className="why-container" data-site-reveal="up" data-site-motion="pending">
             <div>
               <p className="why-eyebrow">
                 <span />

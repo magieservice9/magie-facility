@@ -91,7 +91,7 @@ export default function ContactForm({
   return (
     <>
       <form
-        className="contact-form" data-site-reveal={reveal && !visualControls ? "up" : undefined}
+        className="contact-form" data-site-reveal={reveal && !visualControls ? "up" : undefined} data-site-motion={reveal && !visualControls ? "pending" : undefined}
         onSubmit={submit}
         noValidate
         aria-labelledby="contact-form-title"

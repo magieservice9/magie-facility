@@ -61,7 +61,7 @@ Las dependencias mantienen las versiones declaradas por el equipo; esta integrac
 ## Acceso local
 
 - Web: http://localhost:3000/es
-- Administrador: http://localhost:3000/admin
+- Administrador: http://localhost:3000/gestion-magie
 - Servicios: http://localhost:3000/es/paginas/servicios
 - Nuestra Empresa: http://localhost:3000/es/paginas/sobre-nosotros
 - Trabajos: http://localhost:3000/es/paginas/trabajos
