@@ -100,7 +100,7 @@ sudo -n systemctl start magie
 
 for attempt in {1..15}; do
   if [[ "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 4 "https://$domain/es")" == 200 ]] &&
-     [[ "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 4 "https://$domain/admin/login")" == 200 ]]; then
+     [[ "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 4 "https://$domain/gestion-magie/login")" == 200 ]]; then
     echo "Despliegue verificado: $revision"
     exit 0
   fi

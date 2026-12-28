@@ -180,7 +180,7 @@ export default function CatalogExplorer({
   };
   return (
     <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"} ref={catalog}>
-      <header className="catalog-explorer__intro" data-site-reveal="up">
+      <header className="catalog-explorer__intro" data-site-reveal="up" data-site-motion="pending">
         <PageControl path="servicesContent" label="Administrar textos del catálogo y cotización"/>
         <PageText as="h2" id={id + "-title"} path="servicesContent.catalogTitle" label="Título del catálogo" value={labels?.title || t.areas} fallback={t.areas}/>
         <PageText as="p" path="servicesContent.catalogIntro" label="Introducción del catálogo" value={labels?.intro || t.intro} fallback={t.intro} multiline />
@@ -232,7 +232,7 @@ export default function CatalogExplorer({
       </div>
       {categories.map(category=><PageControl key={category.id} collection="service-categories" id={category.id} label={`Editar categoría: ${category.name}`}/>)}
       <div id={id + "-results"} className="catalog-results" ref={results}>
-        <div className="catalog-results__heading" data-site-reveal="fade">
+        <div className="catalog-results__heading" data-site-reveal="fade" data-site-motion="pending">
           <div>
             {selected === null
               ? <PageText as="h2" id="catalog-results-start" path="servicesContent.sectionCopy.resultsTitle" label="Título del listado de servicios" value={labels?.resultsTitle || t.results} fallback={t.results} />

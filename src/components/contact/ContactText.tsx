@@ -17,5 +17,5 @@ export default function ContactText({field, value, label, as = 'span', className
   const textClass = ['contact-text',className].filter(Boolean).join(' ')
   return controls && isEditableContactPath(`contact.${field}`, controls.page)
     ? <InlineVisualText path={`contact.${field}`} {...{value,label,as,id}} className={textClass} editable={controls.editable} onChange={controls.onChange} />
-    : createElement(as,{className:textClass,id,'data-site-reveal':controls?undefined:reveal},value)
+    : createElement(as,{className:textClass,id,'data-site-reveal':controls?undefined:reveal,'data-site-motion':controls||!reveal?undefined:"pending"},value)
 }

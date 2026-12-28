@@ -10,6 +10,7 @@ import type { MenuEntry } from "@/lib/menu-routes";
 import { publicServiceGroups } from "@/lib/public-services";
 import { publicFooterContent } from "@/lib/public-pages";
 import FooterServices from "./FooterServices";
+import { MotionReady } from "./SiteMotion";
 
 type Props = {
   locale: Locale;
@@ -42,7 +43,8 @@ export async function Footer({
     }
   });
   return (
-    <footer className="corporate-footer" data-site-reveal="fade">
+    <>
+    <footer className="corporate-footer" data-site-reveal="fade" data-site-motion="pending">
       <div className="about-container corporate-footer__intro">
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>
@@ -130,5 +132,7 @@ export async function Footer({
         )}
       </div>
     </footer>
+    <MotionReady id="footer" />
+    </>
   );
 }

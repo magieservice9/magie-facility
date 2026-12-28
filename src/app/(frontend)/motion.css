@@ -8,6 +8,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .why-visual-frame [data-site-motion="pending"] {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+  .why-visual-frame [data-site-motion="pending"] .about-reveal-word > span { transform: none !important; }
   [data-site-reveal="stagger"]:nth-child(4n + 2) { --site-reveal-delay: 100ms; }
   [data-site-reveal="stagger"]:nth-child(4n + 3) { --site-reveal-delay: 200ms; }
   [data-site-reveal="stagger"]:nth-child(4n) { --site-reveal-delay: 300ms; }

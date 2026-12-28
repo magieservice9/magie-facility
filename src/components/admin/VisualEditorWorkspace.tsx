@@ -135,7 +135,7 @@ export default function VisualEditorWorkspace({
               Modificado: {date(data?.updatedAt)}
             </span>
             <span className="visual-document-date">Creado: {date(data?.createdAt)}</span>
-            <Link className="visual-document-versions" href={`/admin/collections/${collectionSlug}/${id}/versions`}>
+            <Link className="visual-document-versions" href={`/gestion-magie/collections/${collectionSlug}/${id}/versions`}>
               Versiones ({versionCount})
             </Link>
           </div>,

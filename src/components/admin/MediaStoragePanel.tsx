@@ -14,7 +14,7 @@ function size(bytes: number) {
 
 function ImageList({ images }: { images: ImageRow[] }) {
   return <ul className={styles.images}>{images.map(image => <li key={image.id}>
-    <a href={`/admin/collections/media/${image.id}`}>{image.filename}</a>
+    <a href={`/gestion-magie/collections/media/${image.id}`}>{image.filename}</a>
     <span>{size(image.filesize)} · {image.areas.length ? image.areas.join(", ") : image.kept ? "Sin uso · conservada" : "Sin uso · limpieza programada"}</span>
   </li>)}</ul>;
 }

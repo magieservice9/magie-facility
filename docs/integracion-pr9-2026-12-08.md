@@ -40,4 +40,4 @@ Las cifras por defecto recibidas incluyen «+5 años de experiencia» y «100% p
 Al no llegar una exportación de la base de datos del compañero, los demás textos y archivos que solo tenga en su administrador no se pueden reproducir automáticamente a partir de este envío.
 
 Web: http://127.0.0.1:3000/es
-Administrador: http://127.0.0.1:3000/admin
+Administrador: http://127.0.0.1:3000/gestion-magie

@@ -54,4 +54,4 @@ El guardado interactivo de tipografía y de borradores de tarjetas requiere una 
 
 Web local: [Inicio](http://127.0.0.1:3000/es).
 
-Administrador: [Panel administrativo](http://127.0.0.1:3000/admin).
+Administrador: [Panel administrativo](http://127.0.0.1:3000/gestion-magie).

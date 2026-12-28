@@ -22,7 +22,7 @@ export default function PageControl({
   if (path === 'projectsContent' && editor.page.pageDesign !== 'projects')
     return null
   if (!path) {
-    const href = `/admin/collections/${collection}/${id}?locale=${editor.locale || 'es'}`
+    const href = `/gestion-magie/collections/${collection}/${id}?locale=${editor.locale || 'es'}`
     return isRecordAdminHref(href) ? (
       <a
         className="record-edit-control"
