@@ -6,7 +6,7 @@ import {
 } from "@/lib/public-pages";
 import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import SiteMotion from "@/components/layout/SiteMotion";
+import SiteMotion, { MotionReady } from "@/components/layout/SiteMotion";
 import PublicHeader from "@/components/layout/PublicHeader";
 import { publicServiceGroups } from "@/lib/public-services";
 import { Footer } from "@/components/layout/Footer";
@@ -26,6 +26,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Loading from "./loading";
 import { PublicLoading, PublicPageContent } from "./public-loading";
+
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayload({ config });
@@ -127,6 +128,7 @@ async function PublicLayout({
           quoteHref={quoteHref}
         />
       </Suspense>
+      <MotionReady id="content" />
     </>
   );
 }

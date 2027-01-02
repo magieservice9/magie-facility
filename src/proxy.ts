@@ -6,7 +6,7 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set("x-magie-locale", isLocale(segment) ? segment : defaultLocale);
   // Payload checks the interface cookie before the browser's preferred languages.
-  const admin = segment === "admin" || segment === "api";
+  const admin = segment === "gestion-magie" || segment === "api";
   const language = request.cookies.get("payload-lng")?.value;
   if (admin && (!language || !isLocale(language))) {
     headers.set("accept-language", defaultLocale);
@@ -14,5 +14,5 @@ export function proxy(request: NextRequest) {
   return NextResponse.next({ request: { headers } });
 }
 export const config = {
-  matcher: ["/admin/:path*", "/api/:path*", "/", "/es/:path*", "/de/:path*", "/fr/:path*", "/it/:path*"],
+  matcher: ["/gestion-magie/:path*", "/api/:path*", "/", "/es/:path*", "/de/:path*", "/fr/:path*", "/it/:path*"],
 };

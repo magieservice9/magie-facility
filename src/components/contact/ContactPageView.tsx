@@ -94,7 +94,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             reveal
           />
           <aside
-            className="contact-company" data-site-reveal="right"
+            className="contact-company" data-site-reveal="right" data-site-motion="pending"
             aria-labelledby="contact-company-title"
           >
             <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al formulario" as="h2" id="contact-company-title" controls={controls} />
@@ -145,7 +145,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             </address>
           </aside>
             {settings.showMap === true && (company.address || company.googleMapsQuery) && (
-              <div className="contact-company-map" data-site-reveal="fade">
+              <div className="contact-company-map" data-site-reveal="fade" data-site-motion="pending">
                 <ContactMap
                   address={address}
                   locale={locale}
@@ -161,7 +161,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         </div>
         {settings.showSocial !== false && (
           <section
-            className="contact-social" data-site-reveal="up"
+            className="contact-social" data-site-reveal="up" data-site-motion="pending"
             aria-labelledby="contact-social-title"
           >
             <p className="contact-eyebrow">
@@ -202,7 +202,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           </section>
         )}
         {settings.showFaq !== false && Boolean(settings.faqs?.length) && (
-          <section className="contact-faq" aria-labelledby="contact-faq-title" data-site-reveal="up">
+          <section className="contact-faq" aria-labelledby="contact-faq-title" data-site-reveal="up" data-site-motion="pending">
             <ContactText field="faqTitle" value={copy.faqTitle} label="Título de preguntas frecuentes" as="h2" id="contact-faq-title" controls={controls} />
             <div className="contact-faq-list">
               {settings.faqs?.map((item, index) => {

@@ -168,7 +168,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             </a>
           </div>
           {(introVideo ? introVideoId || controls?.editable : first || second || controls?.editable) && (
-            <div className="about-intro__media" data-site-reveal={!controls && introVideo ? "fade" : undefined}>
+            <div className="about-intro__media" data-site-reveal={!controls && introVideo ? "fade" : undefined} data-site-motion={!controls && introVideo ? "pending" : undefined}>
               {controls?.editable && <button type="button" className="about-intro__media-edit" onClick={controls.onMedia}>Editar imágenes o video</button>}
               {introVideo ? (introVideoId ? <AboutIntroVideo key={introVideoId} videoId={introVideoId} locale={locale} /> : (
                 <div className="about-intro-video about-photo-pending">Añade el enlace de YouTube</div>

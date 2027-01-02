@@ -17,7 +17,7 @@ npm.cmd run dev
 
 Usa Node compatible con `package.json`, Docker Desktop iniciado y tu propio `.env.local`. Si la rama ya se fusionó en `main`, puedes integrar `origin/main` en lugar de `origin/codex/nuevas-mejoras`.
 
-Abre [la web local](http://127.0.0.1:3000/es) y [el administrador](http://127.0.0.1:3000/admin). Cada desarrollador utiliza su propia cuenta.
+Abre [la web local](http://127.0.0.1:3000/es) y [el administrador](http://127.0.0.1:3000/gestion-magie). Cada desarrollador utiliza su propia cuenta.
 
 `team:import` es el script de instalación del contenido. Ejecuta las migraciones pendientes, importa el catálogo, los trabajos en modo texto, las páginas y la configuración pública, enlaza las páginas al menú y genera el mapa de componentes del administrador. Descargar el código de Git no actualiza por sí solo el contenido de PostgreSQL.
 

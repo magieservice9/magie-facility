@@ -156,10 +156,10 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     editable={editable} onEditableChange={setEditable}
     settings={<>
         <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => {setPanel(panel === 'socialPreview' ? undefined : 'socialPreview');setImageOpen(false)}}>{tAdmin("Vista previa de redes sociales")}</button>
-        {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">{tAdmin("Datos de la empresa ↗")}</a>}
+        {isContact && <a className="why-visual-settings-link" href="/gestion-magie/globals/company-settings" target="_blank" rel="noopener noreferrer">{tAdmin("Datos de la empresa ↗")}</a>}
         {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>{tAdmin("Visita y ubicación")}</button>}
-        {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar servicios ↗")}</a>}
-        {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar trabajos ↗")}</a>}
+        {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/gestion-magie/collections/services" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar servicios ↗")}</a>}
+        {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/gestion-magie/collections/projects" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar trabajos ↗")}</a>}
           {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>{tAdmin("Cambiar video del banner")}</button>}
           {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>{tAdmin("Tipografía del sitio")}</button>}
           {isAbout && <button type="button" disabled={readOnly || processing} onClick={() => openImage('heroImage')}>{tAdmin("Fotografía del banner")}</button>}

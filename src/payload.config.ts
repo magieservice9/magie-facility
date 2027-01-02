@@ -81,6 +81,7 @@ export default buildConfig({
     defaultLocale,
     fallback: false,
   },
+  routes: { admin: "/gestion-magie" },
   serverURL: serverOrigin,
   csrf: trustedAdminOrigins,
   graphQL: { disableIntrospectionInProduction: true },

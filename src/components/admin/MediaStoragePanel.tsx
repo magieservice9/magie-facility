@@ -16,7 +16,7 @@ function size(bytes: number) {
 function ImageList({ images }: { images: ImageRow[] }) {
   const tAdmin = useAdminText()
   return <ul className={styles.images}>{images.map(image => <li key={image.id}>
-    <a href={`/admin/collections/media/${image.id}`}>{image.filename}</a>
+    <a href={`/gestion-magie/collections/media/${image.id}`}>{image.filename}</a>
     <span>{size(image.filesize)} · {image.areas.length ? image.areas.map(area => tAdmin(area)).join(", ") : image.kept ? tAdmin("Sin uso · conservada") : tAdmin("Sin uso · limpieza programada")}</span>
   </li>)}</ul>;
 }

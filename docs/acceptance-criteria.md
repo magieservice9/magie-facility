@@ -1,7 +1,7 @@
 # Criterios de aceptación verificables
 
 - [ ] CA-01 Navegación pública correcta en móvil, tablet y escritorio.
-- [ ] CA-02 Usuario autorizado inicia y cierra sesión en `/admin`.
+- [ ] CA-02 Usuario autorizado inicia y cierra sesión en `/gestion-magie`.
 - [ ] CA-03 El administrador puede guardar y revisar borradores de servicios, trabajos y páginas antes de publicar.
 - [ ] CA-04 Solo el administrador autenticado puede publicar o despublicar contenido.
 - [ ] CA-05 Servicio publicado aparece en catálogo y detalle.

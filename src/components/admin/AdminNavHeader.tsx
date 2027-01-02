@@ -16,7 +16,7 @@ export default function AdminNavHeader() {
   const pathname = usePathname()
   const { setNavOpen } = useNav()
   const headerRef = useRef<HTMLDivElement>(null)
-  const isDashboard = pathname === '/admin' || pathname === '/admin/'
+  const isDashboard = pathname === '/gestion-magie' || pathname === '/gestion-magie/'
 
   useLayoutEffect(() => {
     const sidebar = headerRef.current?.closest<HTMLElement>('.nav__scroll')
@@ -57,7 +57,7 @@ export default function AdminNavHeader() {
       </div>
       <AdminLanguage />
       <Link
-        href="/admin"
+        href="/gestion-magie"
         className="magie-admin-nav__home"
         aria-current={isDashboard ? 'page' : undefined}
         onClick={() => {

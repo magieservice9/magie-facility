@@ -1,6 +1,6 @@
 # Despliegue de MAGIE en el VPS de Infomaniak
 
-**Estado verificado el 18 de diciembre de 2026:** [MAGIE](https://magiereinigungenservice.ch) y su [panel](https://magiereinigungenservice.ch/admin) están publicados en el VPS de Infomaniak (IPv4 `200.234.80.92`). La primera ejecución automática desde `main` terminó correctamente. Las secciones 1 a 11 describen la instalación inicial y la gestión de medios. Las secciones 12 a 14 documentan la configuración final del correo, GitHub Actions y la operación del sitio.
+**Estado verificado el 18 de diciembre de 2026:** [MAGIE](https://magiereinigungenservice.ch) y su [panel](https://magiereinigungenservice.ch/gestion-magie) están publicados en el VPS de Infomaniak (IPv4 `200.234.80.92`). La primera ejecución automática desde `main` terminó correctamente. Las secciones 1 a 11 describen la instalación inicial y la gestión de medios. Las secciones 12 a 14 documentan la configuración final del correo, GitHub Actions y la operación del sitio.
 
 Esta guía instala Next.js y Payload en Ubuntu 24.04, PostgreSQL 17 en Docker y Caddy para HTTPS. Usa el VPS contratado de **4 vCPU, 4 GB de RAM y 80 GB**. La recomendación anterior de 8 GB sigue siendo una referencia si la compilación o el procesamiento de imágenes se quedan sin memoria.
 
@@ -399,7 +399,7 @@ La consulta A devolvió la IP del VPS, la consulta AAAA no devolvió una IPv6 y 
 
 ## 10. Administrar el sitio y los medios desde Payload
 
-Entra a [MAGIE Admin](https://magiereinigungenservice.ch/admin). Si la base es nueva, crea la primera cuenta de administración desde el formulario inicial. Hazlo en cuanto HTTPS esté disponible. Crea una cuenta individual para cada colaborador y asigna los permisos necesarios.
+Entra a [MAGIE Admin](https://magiereinigungenservice.ch/gestion-magie). Si la base es nueva, crea la primera cuenta de administración desde el formulario inicial. Hazlo en cuanto HTTPS esté disponible. Crea una cuenta individual para cada colaborador y asigna los permisos necesarios.
 
 | Qué vas a cambiar | Dónde hacerlo |
 | --- | --- |
@@ -452,7 +452,7 @@ Antes de darlo por terminado, comprueba:
 - Web pública con certificado válido, menú y textos en español, alemán, francés e italiano.
 - Las categorías y los 14 servicios, sus detalles, los trabajos y las páginas publicadas.
 - Inicio sin videos de la publicación anterior, vista móvil y ausencia de imágenes de biblioteca que no se hayan aprobado.
-- Inicio de sesión en `/admin`, guardado y publicación de contenido. Si SMTP está configurado, solicita la recuperación para una cuenta de prueba autorizada y confirma la recepción y el dominio del enlace.
+- Inicio de sesión en `/gestion-magie`, guardado y publicación de contenido. Si SMTP está configurado, solicita la recuperación para una cuenta de prueba autorizada y confirma la recepción y el dominio del enlace.
 - Después de añadir la primera imagen autorizada, comprueba que se ve en público y reaparece en **Elegir de los existentes**.
 - El sitio y PostgreSQL vuelven a arrancar después de un reinicio controlado del VPS.
 
@@ -502,9 +502,9 @@ sudo systemctl restart magie
 systemctl is-active magie
 ```
 
-Espera a que la aplicación esté lista y prueba [el login](https://magiereinigungenservice.ch/admin/login). Un HTTP 502 inmediatamente después del reinicio puede deberse a que Next.js todavía está arrancando. Si persiste, revisa `sudo journalctl -u magie -n 60 --no-pager`.
+Espera a que la aplicación esté lista y prueba [el login](https://magiereinigungenservice.ch/gestion-magie/login). Un HTTP 502 inmediatamente después del reinicio puede deberse a que Next.js todavía está arrancando. Si persiste, revisa `sudo journalctl -u magie -n 60 --no-pager`.
 
-Desde **Olvidé mi contraseña**, usa el correo de un usuario existente del VPS. Comprueba la llegada del email y que el enlace apunte a `https://magiereinigungenservice.ch/admin/reset/…`. El enlace dura una hora, se consume después de guardar una contraseña válida y el segundo intento de utilizarlo debe ser rechazado. Para comprobar la autenticación de SMTP, revisa las últimas líneas del registro después de solicitar la recuperación. El código 535 o EAUTH indica un problema de credenciales. ETIMEDOUT indica que debe revisarse el acceso saliente al servidor SMTP.
+Desde **Olvidé mi contraseña**, usa el correo de un usuario existente del VPS. Comprueba la llegada del email y que el enlace apunte a `https://magiereinigungenservice.ch/gestion-magie/reset/…`. El enlace dura una hora, se consume después de guardar una contraseña válida y el segundo intento de utilizarlo debe ser rechazado. Para comprobar la autenticación de SMTP, revisa las últimas líneas del registro después de solicitar la recuperación. El código 535 o EAUTH indica un problema de credenciales. ETIMEDOUT indica que debe revisarse el acceso saliente al servidor SMTP.
 
 En producción se confirmó que el correo de recuperación llegó y que el sitio y el administrador respondían con HTTP 200.
 
@@ -674,7 +674,7 @@ El script [scripts/deploy-vps.sh](../scripts/deploy-vps.sh) instalado como `/usr
 3. Mueve las imágenes de diseño, los iconos y la mascota incluidos en el commit a `/srv/magie/data/media/design-releases/` y enlaza la versión a esos archivos mediante `.magie-public`. Esos recursos se actualizan con Git. Las fotos y videos que se suben desde el panel permanecen en `media/payload`.
 4. Enlaza `.env.local` al archivo persistente del checkout inicial, guarda el SHA en `.magie-revision`, ejecuta `npm ci`, `npm run typecheck` y `npm run build` mientras MAGIE sigue funcionando.
 5. Detiene el servicio, genera un volcado de PostgreSQL en `/srv/magie/backups/predeploy-<sha>.*` y ejecuta `npm run payload -- migrate`.
-6. Actualiza el enlace `/srv/magie/current`, arranca el servicio y verifica que `/es` y `/admin/login` devuelvan HTTP 200 por HTTPS. Registra `Despliegue verificado: <sha>` cuando ambas responden.
+6. Actualiza el enlace `/srv/magie/current`, arranca el servicio y verifica que `/es` y `/gestion-magie/login` devuelvan HTTP 200 por HTTPS. Registra `Despliegue verificado: <sha>` cuando ambas responden.
 
 No se ejecuta `team:import` durante los despliegues de código. Los textos, usuarios, credenciales, fotos y videos cargados por el panel se conservan. El Caddyfile, el firewall, el dominio y el servicio de systemd tampoco se reconfiguran en cada push. La versión de Node instalada en `/opt/magie-node` debe seguir cumpliendo el campo `engines` del código nuevo.
 
@@ -718,7 +718,7 @@ cat /srv/magie/current/.magie-revision
 systemctl is-active magie caddy docker
 systemctl is-enabled magie
 curl -I https://magiereinigungenservice.ch/es
-curl -I https://magiereinigungenservice.ch/admin/login
+curl -I https://magiereinigungenservice.ch/gestion-magie/login
 ```
 
 ### 14.2 Diagnosticar un despliegue fallido

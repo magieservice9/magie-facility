@@ -118,7 +118,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const { isInDrawer, onSelect } = useListDrawerContext()
   const row = rowData as RecordValue
   const id = typeof row.id === 'string' || typeof row.id === 'number' ? row.id : undefined
-  const href = linkURL || (id === undefined ? undefined : `/admin/collections/${collectionSlug}/${id}`)
+  const href = linkURL || (id === undefined ? undefined : `/gestion-magie/collections/${collectionSlug}/${id}`)
   const design = textValue(row.pageDesign)
   const isHomePage = collectionSlug === 'pages' && design === 'home'
   const homeVideo = isHomePage ? relation(row.home)?.heroVideo : undefined

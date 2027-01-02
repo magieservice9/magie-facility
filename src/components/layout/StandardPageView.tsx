@@ -43,6 +43,7 @@ export default function StandardPageView({
           <PublicImage
             className="service-cover"
             data-site-reveal={!controls ? "image" : undefined}
+            data-site-motion={!controls ? "pending" : undefined}
             src={src}
             alt={typeof image === 'object' ? image.alt : ''}
             variant="hero"
@@ -60,7 +61,7 @@ export default function StandardPageView({
           controls={controls}
         />
         {page.content && (
-          <div className="service-copy" data-site-reveal={!controls ? "fade" : undefined}>
+          <div className="service-copy" data-site-reveal={!controls ? "fade" : undefined} data-site-motion={!controls ? "pending" : undefined}>
             <RichText data={page.content} />
           </div>
         )}

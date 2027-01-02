@@ -6,7 +6,7 @@ La aplicación se basa en la plantilla oficial Blank de Payload. El panel usa es
 
 Sigue los comandos del [README](../README.md) para instalar dependencias, iniciar la base y aplicar las migraciones.
 
-1. Abre `/admin`, crea el primer administrador y comprueba que ves el panel en español.
+1. Abre `/gestion-magie`, crea el primer administrador y comprueba que ves el panel en español.
 2. Cierra sesión y vuelve a iniciar sesión con la misma cuenta.
 3. Reinicia PostgreSQL con `docker compose --env-file .env.local restart postgres`. Cuando la base vuelva a estar disponible, vuelve a iniciar sesión con la cuenta anterior.
 4. Ejecuta `npm.cmd run typecheck` y `npm.cmd run build` para verificar el proyecto.

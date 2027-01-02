@@ -139,7 +139,7 @@ export default function VisualEditorWorkspace({
             <span className="visual-document-date"> {tAdmin("Modificado:")} {date(data?.updatedAt)}
             </span>
             <span className="visual-document-date">{tAdmin("Creado:")} {date(data?.createdAt)}</span>
-            <Link className="visual-document-versions" href={`/admin/collections/${collectionSlug}/${id}/versions`}> {tAdmin("Versiones (")}{versionCount})
+            <Link className="visual-document-versions" href={`/gestion-magie/collections/${collectionSlug}/${id}/versions`}> {tAdmin("Versiones (")}{versionCount})
             </Link>
           </div>,
           controlsHost,

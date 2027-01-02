@@ -25,7 +25,7 @@ export default async function VersionPreview({ params }: { params: Promise<{ loc
     <aside className={styles.bar} aria-label="Vista previa de la versión">
       <div><strong>Vista previa de versión</strong><span>{page.title} · {new Date(snapshot.updatedAt).toLocaleString("es")}</span><small>Los datos compartidos del sitio muestran su estado actual.</small></div>
       <nav aria-label="Idioma de la versión">{locales.map(code => <a key={code} href={`/${code}/version-preview/${id}/${version}`} aria-current={code === locale ? "page" : undefined}>{localeLabels[code]}</a>)}</nav>
-      <a className={styles.back} href={`/admin/collections/pages/${id}/versions/${version}?locale=${locale}`}>Volver al historial</a>
+      <a className={styles.back} href={`/gestion-magie/collections/pages/${id}/versions/${version}?locale=${locale}`}>Volver al historial</a>
     </aside>
     {page.pageDesign === "contact" ? <ContactPreview page={page} locale={locale} readOnly /> : <PublishedPage page={page} locale={locale} />}
   </>;

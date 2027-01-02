@@ -62,4 +62,4 @@ Docker Desktop estaba detenido al comenzar. Se inició y se levantó el contened
 
 Web local: [Inicio](http://127.0.0.1:3000/es).
 
-Administrador: [Panel administrativo](http://127.0.0.1:3000/admin).
+Administrador: [Panel administrativo](http://127.0.0.1:3000/gestion-magie).
