@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import {
   useDocumentInfo,
@@ -55,6 +56,7 @@ async function sampleImage(source: string) {
 }
 
 export default function MediaFramingPreview() {
+  const tAdmin = useAdminText()
   const { data, hasSavePermission } = useDocumentInfo();
   const { disabled, setModified } = useForm();
   const { uploadEdits } = useUploadEdits();
@@ -155,43 +157,37 @@ export default function MediaFramingPreview() {
       setAutomatic(undefined);
     } catch {
       if (activeSource.current === source) {
-        setAutomatic({ source, pending: false, error: "No se pudo calcular el enfoque automático. Puedes ajustarlo manualmente." });
+        setAutomatic({ source, pending: false, error: tAdmin("No se pudo calcular el enfoque automático. Puedes ajustarlo manualmente.") });
       }
     }
   }
 
   return (
     <fieldset className={styles.panel} disabled={disabled || !hasSavePermission}>
-      <legend>Vista previa del recorte</legend>
-      <p>Selecciona una presentación o arrastra su imagen. Los ajustes se guardan por separado.</p>
+      <legend>{tAdmin("Vista previa del recorte")}</legend>
+      <p>{tAdmin("Selecciona una presentación o arrastra su imagen. Los ajustes se guardan por separado.")}</p>
       <fieldset className={styles.desktopControls}>
-        <legend>{frames.find((frame) => frame.id === selected)?.label}</legend>
-        {selected === "desktop" && <label>
-          Vista previa
-          <select value={desktopPreview} onChange={(event) => setDesktopPreview(event.currentTarget.value as "about" | "services")}>
-            <option value="about">Nuestra empresa</option>
-            <option value="services">Servicios</option>
+        <legend>{tAdmin(frames.find((frame) => frame.id === selected)?.label ?? "")}</legend>
+        {selected === "desktop" && <label> {tAdmin("Vista previa")} <select value={desktopPreview} onChange={(event) => setDesktopPreview(event.currentTarget.value as "about" | "services")}>
+            <option value="about">{tAdmin("Nuestra empresa")}</option>
+            <option value="services">{tAdmin("Servicios")}</option>
           </select>
         </label>}
-        {selected === "mobile" && <label>
-          Vista previa
-          <select value={mobilePreview} onChange={(event) => setMobilePreview(event.currentTarget.value as "about" | "services")}>
-            <option value="about">Nuestra empresa</option>
-            <option value="services">Servicios</option>
+        {selected === "mobile" && <label> {tAdmin("Vista previa")} <select value={mobilePreview} onChange={(event) => setMobilePreview(event.currentTarget.value as "about" | "services")}>
+            <option value="about">{tAdmin("Nuestra empresa")}</option>
+            <option value="services">{tAdmin("Servicios")}</option>
           </select>
         </label>}
-        {selected === "circle" && <label>
-          Vista previa
-          <select value={servicePreview} onChange={(event) => setServicePreview(event.currentTarget.value as "card" | "circle")}>
-            <option value="card">Tarjeta de servicio</option>
-            <option value="circle">Círculo de servicio</option>
+        {selected === "circle" && <label> {tAdmin("Vista previa")} <select value={servicePreview} onChange={(event) => setServicePreview(event.currentTarget.value as "card" | "circle")}>
+            <option value="card">{tAdmin("Tarjeta de servicio")}</option>
+            <option value="circle">{tAdmin("Círculo de servicio")}</option>
           </select>
         </label>}
-        {selected === "login" && <p>El recorte circular se comparte con los iconos de las pestañas y el encabezado del administrador.</p>}
+        {selected === "login" && <p>{tAdmin("El recorte circular se comparte con los iconos de las pestañas y el encabezado del administrador.")}</p>}
         <div className={styles.actions}>
           <button className={styles.automatic} type="button" disabled={!canEdit}
             onClick={() => void focusAutomatically(previewUrl, selected)}>
-            {autoState?.pending ? "Calculando enfoque…" : "Enfoque automático"}
+            {autoState?.pending ? tAdmin("Calculando enfoque…") : tAdmin("Enfoque automático")}
           </button>
         <button
           className={styles.automatic}
@@ -203,19 +199,18 @@ export default function MediaFramingPreview() {
             presentations[selected].zoom.setValue(null);
             setModified(true);
           }}
-        >Usar enfoque general</button>
+        >{tAdmin("Usar enfoque general")}</button>
         </div>
-        {autoState?.error && <p role="status">{autoState.error}</p>}
+        {autoState?.error && <p role="status">{tAdmin(autoState.error)}</p>}
         <div className={styles.controls}>
           {(["x", "y"] as const).map((axis) => (
             <label key={axis}>
-              {axis === "x" ? "Enfoque horizontal" : "Enfoque vertical"} <output>{focusFor(selected)[axis]}%</output>
+              {axis === "x" ? tAdmin("Enfoque horizontal") : tAdmin("Enfoque vertical")} <output>{focusFor(selected)[axis]}%</output>
               <input type="range" min={0} max={100} disabled={!canEdit} value={focusFor(selected)[axis]}
                 onChange={(event) => applyFocus(selected, { ...focusFor(selected), [axis]: Number(event.currentTarget.value) })} />
             </label>
           ))}
-          <label>
-            Zoom <output>{zoomFor(selected)}%</output>
+          <label> {tAdmin("Zoom")} <output>{zoomFor(selected)}%</output>
             <input type="range" min={selected === "login" ? 50 : 100} max={selected === "login" ? 200 : 180} step={5} disabled={!canEdit} value={zoomFor(selected)}
               onChange={(event) => { presentations[selected].zoom.setValue(Number(event.currentTarget.value)); setModified(true); }} />
           </label>
@@ -230,7 +225,7 @@ export default function MediaFramingPreview() {
           const position = `${focus.x}% ${focus.y}%`;
           return (
             <figure key={id} data-selected={selected === id}>
-              <figcaption><button type="button" className={styles.frameSelect} aria-pressed={selected === id} onClick={() => setSelected(id)}>{label}</button></figcaption>
+              <figcaption><button type="button" className={styles.frameSelect} aria-pressed={selected === id} onClick={() => setSelected(id)}>{tAdmin(label)}</button></figcaption>
               {id === "login" ? (
                 <div className={styles.loginPreview} onClick={() => setSelected(id)}>
                   <div className={styles.loginCard}>
@@ -239,14 +234,14 @@ export default function MediaFramingPreview() {
                       onLostPointerCapture={() => { drag.current = null; }}>
                       <LoginLogoImage src={previewUrl} alt="" framing={{ ...focus, zoom: zoomFor(id) }} />
                     </div>
-                    <strong>¡Bienvenido!</strong>
-                    <span>Correo electrónico</span>
-                    <span>Contraseña</span>
-                    <small>INICIAR SESIÓN</small>
+                    <strong>{tAdmin("¡Bienvenido!")}</strong>
+                    <span>{tAdmin("Correo electrónico")}</span>
+                    <span>{tAdmin("Contraseña")}</span>
+                    <small>{tAdmin("INICIAR SESIÓN")}</small>
                   </div>
                   <div className={styles.brandPreviews}>
-                    <span className={styles.faviconPreview}><LoginLogoImage src={previewUrl} alt="Vista previa del icono de pestaña" framing={{ ...focus, zoom: zoomFor(id) }} /></span>
-                    <span className={styles.adminIconPreview}><LoginLogoImage src={previewUrl} alt="Vista previa del encabezado del administrador" framing={{ ...focus, zoom: zoomFor(id) }} /></span>
+                    <span className={styles.faviconPreview}><LoginLogoImage src={previewUrl} alt={tAdmin("Vista previa del icono de pestaña")} framing={{ ...focus, zoom: zoomFor(id) }} /></span>
+                    <span className={styles.adminIconPreview}><LoginLogoImage src={previewUrl} alt={tAdmin("Vista previa del encabezado del administrador")} framing={{ ...focus, zoom: zoomFor(id) }} /></span>
                   </div>
                 </div>
               ) : (

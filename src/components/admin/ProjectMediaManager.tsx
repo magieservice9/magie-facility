@@ -1,4 +1,6 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
+import { defaultLocale } from "@/i18n/config";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useField, useLocale } from "@payloadcms/ui";
@@ -62,11 +64,12 @@ export default function ProjectMediaManager({
   onClose: () => void;
   readOnly?: boolean;
 }) {
+  const tAdmin = useAdminText()
   const [tab, setTab] = useState<Section>(section);
   const gallery = useField<unknown>({ path: "gallery" });
   const external = useField<unknown>({ path: "externalMedia" });
   const titleField = useField<string>({ path: "title" });
-  const locale = useLocale()?.code || "es";
+  const locale = useLocale()?.code || defaultLocale;
   const panel = useRef<HTMLElement>(null);
   const loadedMedia = useRef(new Set<number>());
   const loadedExternal = useRef(new Set<number>());
@@ -86,7 +89,7 @@ export default function ProjectMediaManager({
   const externalIDs = useMemo(() => toIDs(external.value), [external.value]);
   const galleryKey = galleryIDs.join(",");
   const externalKey = externalIDs.join(",");
-  const projectTitle = (titleField.value || "Trabajo realizado").trim();
+  const projectTitle = (titleField.value || tAdmin("Trabajo realizado")).trim();
   const preview = useMemo(() => videoEmbed(url.trim()), [url]);
   const locked = Boolean(readOnly);
 
@@ -161,14 +164,14 @@ export default function ProjectMediaManager({
     if (!images.length) {
       setStatus({
         tone: "error",
-        text: "Elige fotos en formato JPG, PNG, WebP o AVIF.",
+        text: tAdmin("Elige fotos en formato JPG, PNG, WebP o AVIF."),
       });
       return;
     }
     setBusy(true);
     setStatus({
       tone: "info",
-      text: `Subiendo ${images.length} foto${images.length === 1 ? "" : "s"}…`,
+      text: `${tAdmin("Subiendo fotos…")} (${images.length})`,
     });
     const uploaded: MediaDoc[] = [];
     try {
@@ -203,7 +206,7 @@ export default function ProjectMediaManager({
       }));
       setStatus({
         tone: "success",
-        text: `${uploaded.length} foto${uploaded.length === 1 ? " añadida" : "s añadidas"}. Guarda la ficha para terminar.`,
+        text: `${uploaded.length} ${uploaded.length === 1 ? tAdmin("foto añadida.") : tAdmin("fotos añadidas.")} ${tAdmin("Guarda la ficha para terminar.")}`,
       });
     } catch (error) {
       setStatus({
@@ -211,7 +214,7 @@ export default function ProjectMediaManager({
         text:
           error instanceof Error
             ? error.message
-            : "No se pudieron subir las fotos.",
+            : tAdmin("No se pudieron subir las fotos."),
       });
     } finally {
       setBusy(false);
@@ -224,7 +227,7 @@ export default function ProjectMediaManager({
     gallery.setValue(moved(galleryIDs, index, target));
     setStatus({
       tone: "info",
-      text: "Orden actualizado. Guarda la ficha para terminar.",
+      text: tAdmin("Orden actualizado. Guarda la ficha para terminar."),
     });
   }
 
@@ -233,7 +236,7 @@ export default function ProjectMediaManager({
     gallery.setValue(galleryIDs.filter((_, position) => position !== index));
     setStatus({
       tone: "info",
-      text: "Foto quitada del trabajo. Guarda la ficha para terminar.",
+      text: tAdmin("Foto quitada del trabajo. Guarda la ficha para terminar."),
     });
   }
 
@@ -242,14 +245,14 @@ export default function ProjectMediaManager({
     if (!preview) {
       setStatus({
         tone: "error",
-        text: "Pega un enlace HTTPS de YouTube, Vimeo, Facebook, Instagram o TikTok.",
+        text: tAdmin("Pega un enlace HTTPS de YouTube, Vimeo, Facebook, Instagram o TikTok."),
       });
       return;
     }
     if (externalIDs.some((id) => externalDocs[id]?.url === preview.url)) {
       setStatus({
         tone: "error",
-        text: "Ese video ya está añadido a este trabajo.",
+        text: tAdmin("Ese video ya está añadido a este trabajo."),
       });
       return;
     }
@@ -267,9 +270,9 @@ export default function ProjectMediaManager({
         .json()
         .catch(() => null)) as PayloadResult<ExternalDoc> | null;
       if (!response.ok)
-        throw new Error(errorText(result, "No se pudo añadir el video."));
+        throw new Error(errorText(result, tAdmin("No se pudo añadir el video.")));
       const doc = (result?.doc ?? result) as ExternalDoc;
-      if (!doc?.id) throw new Error("No se pudo añadir el video.");
+      if (!doc?.id) throw new Error(tAdmin("No se pudo añadir el video."));
       loadedExternal.current.add(doc.id);
       external.setValue([...externalIDs, doc.id]);
       setExternalDocs((current) => ({ ...current, [doc.id]: doc }));
@@ -277,7 +280,7 @@ export default function ProjectMediaManager({
       setName("");
       setStatus({
         tone: "success",
-        text: "Video añadido. Guarda la ficha para terminar.",
+        text: tAdmin("Video añadido. Guarda la ficha para terminar."),
       });
     } catch (error) {
       setStatus({
@@ -285,7 +288,7 @@ export default function ProjectMediaManager({
         text:
           error instanceof Error
             ? error.message
-            : "No se pudo añadir el video.",
+            : tAdmin("No se pudo añadir el video."),
       });
     } finally {
       setBusy(false);
@@ -298,7 +301,7 @@ export default function ProjectMediaManager({
     external.setValue(moved(externalIDs, index, target));
     setStatus({
       tone: "info",
-      text: "Orden actualizado. Guarda la ficha para terminar.",
+      text: tAdmin("Orden actualizado. Guarda la ficha para terminar."),
     });
   }
 
@@ -309,7 +312,7 @@ export default function ProjectMediaManager({
     );
     setStatus({
       tone: "info",
-      text: "Video quitado del trabajo. El enlace sigue en la biblioteca.",
+      text: tAdmin("Video quitado del trabajo. El enlace sigue en la biblioteca."),
     });
   }
 
@@ -336,7 +339,7 @@ export default function ProjectMediaManager({
         .json()
         .catch(() => null)) as PayloadResult<ExternalDoc> | null;
       if (!response.ok)
-        throw new Error(errorText(result, "No se pudo guardar el nombre."));
+        throw new Error(errorText(result, tAdmin("No se pudo guardar el nombre.")));
       const updated = (result?.doc ?? result) as ExternalDoc;
       setExternalDocs((current) => ({
         ...current,
@@ -347,14 +350,14 @@ export default function ProjectMediaManager({
         delete copy[id];
         return copy;
       });
-      setStatus({ tone: "success", text: "Nombre del video actualizado." });
+      setStatus({ tone: "success", text: tAdmin("Nombre del video actualizado.") });
     } catch (error) {
       setStatus({
         tone: "error",
         text:
           error instanceof Error
             ? error.message
-            : "No se pudo guardar el nombre.",
+            : tAdmin("No se pudo guardar el nombre."),
       });
     }
   }
@@ -368,7 +371,7 @@ export default function ProjectMediaManager({
     else external.setValue(moved(externalIDs, from.index, index));
     setStatus({
       tone: "info",
-      text: "Orden actualizado. Guarda la ficha para terminar.",
+      text: tAdmin("Orden actualizado. Guarda la ficha para terminar."),
     });
   }
 
@@ -381,24 +384,19 @@ export default function ProjectMediaManager({
     <section
       ref={panel}
       className={styles.panel}
-      aria-label="Fotos y videos del trabajo"
+      aria-label={tAdmin("Fotos y videos del trabajo")}
       tabIndex={-1}
     >
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>Fotos y videos</span>
-          <h3>Contenido visual del trabajo</h3>
-          <p>
-            Añade fotos y videos, cambia su orden o quita lo que no quieras.
-            Los videos aparecen antes que las fotos.
-          </p>
+          <span className={styles.eyebrow}>{tAdmin("Fotos y videos")}</span>
+          <h3>{tAdmin("Contenido visual del trabajo")}</h3>
+          <p>{tAdmin("Añade fotos y videos, cambia su orden o quita lo que no quieras. Los videos aparecen antes que las fotos.")}</p>
         </div>
-        <button className={styles.close} type="button" onClick={onClose}>
-          Volver a la vista
-        </button>
+        <button className={styles.close} type="button" onClick={onClose}> {tAdmin("Volver a la vista")} </button>
       </header>
 
-      <div className={styles.tabs} role="tablist" aria-label="Tipo de contenido">
+      <div className={styles.tabs} role="tablist" aria-label={tAdmin("Tipo de contenido")}>
         <button
           type="button"
           role="tab"
@@ -406,8 +404,7 @@ export default function ProjectMediaManager({
           className={styles.tab}
           onClick={() => setTab("gallery")}
         >
-          <span aria-hidden="true">📷</span> Fotos
-          <span className={styles.count}>{counts.gallery}</span>
+          <span aria-hidden="true">📷</span> {tAdmin("Fotos")} <span className={styles.count}>{counts.gallery}</span>
         </button>
         <button
           type="button"
@@ -416,8 +413,7 @@ export default function ProjectMediaManager({
           className={styles.tab}
           onClick={() => setTab("externalMedia")}
         >
-          <span aria-hidden="true">▶</span> Videos y enlaces
-          <span className={styles.count}>{counts.externalMedia}</span>
+          <span aria-hidden="true">▶</span> {tAdmin("Videos y enlaces")} <span className={styles.count}>{counts.externalMedia}</span>
         </button>
       </div>
 
@@ -433,10 +429,7 @@ export default function ProjectMediaManager({
 
       {tab === "gallery" ? (
         <div className={styles.body}>
-          <p className={styles.help}>
-            Sube las fotos del trabajo. La primera foto es la que más se ve.
-            Arrastra una foto o usa las flechas para ordenarlas.
-          </p>
+          <p className={styles.help}>{tAdmin("Sube las fotos del trabajo. La primera foto es la que más se ve. Arrastra una foto o usa las flechas para ordenarlas.")}</p>
 
           <label
             className={styles.dropzone}
@@ -468,9 +461,9 @@ export default function ProjectMediaManager({
               }}
             />
             <strong>
-              {busy ? "Subiendo fotos…" : "Haz clic o arrastra fotos aquí"}
+              {busy ? tAdmin("Subiendo fotos…") : tAdmin("Haz clic o arrastra fotos aquí")}
             </strong>
-            <span>JPG, PNG, WebP o AVIF. Puedes elegir varias a la vez.</span>
+            <span>{tAdmin("JPG, PNG, WebP o AVIF. Puedes elegir varias a la vez.")}</span>
           </label>
 
           {galleryIDs.length ? (
@@ -509,14 +502,14 @@ export default function ProjectMediaManager({
                       )}
                       <span className={styles.photoIndex}>{index + 1}</span>
                       {index === 0 && (
-                        <span className={styles.firstBadge}>Primera</span>
+                        <span className={styles.firstBadge}>{tAdmin("Primera")}</span>
                       )}
                     </span>
                     <span className={styles.cardActions}>
                       <button
                         type="button"
-                        aria-label={`Mover la foto ${index + 1} antes`}
-                        title="Mover antes"
+                        aria-label={`${tAdmin("Mover antes")} · ${tAdmin("foto")} ${index + 1}`}
+                        title={tAdmin("Mover antes")}
                         disabled={locked || index === 0}
                         onClick={() => movePhoto(index, -1)}
                       >
@@ -524,8 +517,8 @@ export default function ProjectMediaManager({
                       </button>
                       <button
                         type="button"
-                        aria-label={`Mover la foto ${index + 1} después`}
-                        title="Mover después"
+                        aria-label={`${tAdmin("Mover después")} · ${tAdmin("foto")} ${index + 1}`}
+                        title={tAdmin("Mover después")}
                         disabled={locked || index === galleryIDs.length - 1}
                         onClick={() => movePhoto(index, 1)}
                       >
@@ -536,33 +529,22 @@ export default function ProjectMediaManager({
                         className={styles.remove}
                         disabled={locked}
                         onClick={() => removePhoto(index)}
-                      >
-                        Quitar
-                      </button>
+                      > {tAdmin("Quitar")} </button>
                     </span>
                   </li>
                 );
               })}
             </ul>
           ) : (
-            <p className={styles.empty}>
-              Todavía no hay fotos. Añade la primera para que este trabajo se
-              vea en la web.
-            </p>
+            <p className={styles.empty}>{tAdmin("Todavía no hay fotos. Añade la primera para que este trabajo se vea en la web.")}</p>
           )}
         </div>
       ) : (
         <div className={styles.body}>
-          <p className={styles.help}>
-            Pega el enlace del video o de la publicación. YouTube y Vimeo se
-            reproducen dentro de la web; Facebook, Instagram y TikTok se abren
-            en una pestaña nueva.
-          </p>
+          <p className={styles.help}>{tAdmin("Pega el enlace del video o de la publicación. YouTube y Vimeo se reproducen dentro de la web; Facebook, Instagram y TikTok se abren en una pestaña nueva.")}</p>
 
           <div className={styles.videoForm}>
-            <label>
-              Enlace del video
-              <input
+            <label> {tAdmin("Enlace del video")} <input
                 type="url"
                 inputMode="url"
                 placeholder="https://www.youtube.com/watch?v=…"
@@ -571,11 +553,9 @@ export default function ProjectMediaManager({
                 onChange={(event) => setUrl(event.currentTarget.value)}
               />
             </label>
-            <label>
-              Nombre para reconocerlo
-              <input
+            <label> {tAdmin("Nombre para reconocerlo")} <input
                 type="text"
-                placeholder="Ej.: Limpieza de oficinas en Madrid"
+                placeholder={tAdmin("Ej.: Limpieza de oficinas en Madrid")}
                 value={name}
                 disabled={locked || busy}
                 onChange={(event) => setName(event.currentTarget.value)}
@@ -586,9 +566,7 @@ export default function ProjectMediaManager({
               className={styles.addButton}
               disabled={locked || busy || !preview}
               onClick={() => void addVideo()}
-            >
-              Añadir video
-            </button>
+            > {tAdmin("Añadir video")} </button>
           </div>
 
           {preview && (
@@ -599,7 +577,7 @@ export default function ProjectMediaManager({
               </span>{" "}
               {preview.embeddable
                 ? "· se reproduce dentro de la web"
-                : "· se abrirá en una pestaña nueva"}
+                : tAdmin("· se abrirá en una pestaña nueva")}
             </p>
           )}
 
@@ -645,16 +623,12 @@ export default function ProjectMediaManager({
                         <VideoProviderIcon
                           provider={embed?.provider || "link"}
                         />
-                        {embed?.label || "Enlace"}
+                        {embed?.label || tAdmin("Enlace")}
                       </span>
-                      <span className={styles.videoOpen} aria-hidden="true">
-                        Abrir ↗
-                      </span>
+                      <span className={styles.videoOpen} aria-hidden="true"> {tAdmin("Abrir ↗")} </span>
                     </a>
                     <div className={styles.videoFields}>
-                      <label>
-                        Nombre del video
-                        <input
+                      <label> {tAdmin("Nombre del video")} <input
                           type="text"
                           value={drafts[id] ?? doc?.title ?? ""}
                           disabled={locked || !doc}
@@ -670,8 +644,8 @@ export default function ProjectMediaManager({
                       <span className={styles.cardActions}>
                         <button
                           type="button"
-                          aria-label={`Mover el video ${index + 1} antes`}
-                          title="Mover antes"
+                          aria-label={`${tAdmin("Mover antes")} · ${tAdmin("Video")} ${index + 1}`}
+                          title={tAdmin("Mover antes")}
                           disabled={locked || index === 0}
                           onClick={() => moveVideo(index, -1)}
                         >
@@ -679,8 +653,8 @@ export default function ProjectMediaManager({
                         </button>
                         <button
                           type="button"
-                          aria-label={`Mover el video ${index + 1} después`}
-                          title="Mover después"
+                          aria-label={`${tAdmin("Mover después")} · ${tAdmin("Video")} ${index + 1}`}
+                          title={tAdmin("Mover después")}
                           disabled={
                             locked || index === externalIDs.length - 1
                           }
@@ -693,9 +667,7 @@ export default function ProjectMediaManager({
                           className={styles.remove}
                           disabled={locked}
                           onClick={() => removeVideo(index)}
-                        >
-                          Quitar
-                        </button>
+                        > {tAdmin("Quitar")} </button>
                       </span>
                     </div>
                   </li>
@@ -703,19 +675,13 @@ export default function ProjectMediaManager({
               })}
             </ul>
           ) : (
-            <p className={styles.empty}>
-              Todavía no hay videos. Pega un enlace de YouTube, Vimeo,
-              Facebook, Instagram o TikTok.
-            </p>
+            <p className={styles.empty}>{tAdmin("Todavía no hay videos. Pega un enlace de YouTube, Vimeo, Facebook, Instagram o TikTok.")}</p>
           )}
         </div>
       )}
 
-      <p className={styles.footnote}>
-        Los cambios de esta ventana se guardan al pulsar{" "}
-        <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong>{" "}
-        arriba. Los videos aparecen antes que las fotos en la web.
-      </p>
+      <p className={styles.footnote}> {tAdmin("Los cambios de esta ventana se guardan al pulsar")}{" "}
+        <strong>{tAdmin("Guardar borrador")}</strong> {tAdmin("o")} <strong>{tAdmin("Publicar cambios")}</strong>{" "} {tAdmin("arriba. Los videos aparecen antes que las fotos en la web.")} </p>
     </section>
   );
 }

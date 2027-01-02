@@ -1,4 +1,5 @@
 'use client'
+import { usePreviewText } from "./usePreviewText";
 
 import { useEffect, useState } from 'react'
 import HeroVideo from '@/components/home/HeroVideo'
@@ -7,6 +8,7 @@ import BannerEditButton from './BannerEditButton'
 import { usePageVisual } from './PageVisualContext'
 
 export default function HomeBannerVideo() {
+  const tAdmin = usePreviewText()
   const editor = usePageVisual()
   const selected = editor?.page.home?.[0]?.heroVideo
   const id = typeof selected === 'object' ? selected?.id : selected
@@ -30,7 +32,7 @@ export default function HomeBannerVideo() {
       <HeroVideo key={src} src={src} />
       {editor?.editable && (
         <BannerEditButton
-          label="Cambiar video del banner"
+          label={tAdmin("Cambiar video del banner")}
           onClick={() => editor.send({ type: 'field', path: 'home.0.heroVideo' })}
         />
       )}

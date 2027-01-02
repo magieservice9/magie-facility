@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useFormFields } from "@payloadcms/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -22,6 +23,7 @@ function mediaUrlFromValue(value: MediaValue): string | null {
 }
 
 export default function SiteSettingsLiveField() {
+  const tAdmin = useAdminText()
   const faviconValue = useFormFields(([fields]) => fields.favicon?.value as MediaValue);
   const whatsappDefaultMessage = useFormFields(
     ([fields]) => (fields.whatsappDefaultMessage?.value as string | undefined) ?? "",
@@ -74,23 +76,21 @@ export default function SiteSettingsLiveField() {
   const faviconSrc = companyLogo ? framedBrandUrl(companyLogo) : directUrl || fetchedUrl || "/media/favicon";
   const message =
     whatsappDefaultMessage.trim() ||
-    "Hola, me gustaría recibir más información sobre sus servicios de limpieza.";
+    tAdmin("Hola, me gustaría recibir más información sobre sus servicios de limpieza.");
 
   return (
-    <section className="site-settings-live" aria-label="Vista previa de configuración">
+    <section className="site-settings-live" aria-label={tAdmin("Vista previa de configuración")}>
       <div className="site-settings-live__intro">
-        <p className="site-settings-live__eyebrow">Vista previa en tiempo real</p>
-        <h3 className="site-settings-live__title">Así se verá en tu sitio</h3>
-        <p className="site-settings-live__lead">
-          Los cambios que hagas abajo se reflejan aquí al instante. Guarda para aplicarlos en la web.
-        </p>
+        <p className="site-settings-live__eyebrow">{tAdmin("Vista previa en tiempo real")}</p>
+        <h3 className="site-settings-live__title">{tAdmin("Así se verá en tu sitio")}</h3>
+        <p className="site-settings-live__lead"> {tAdmin("Los cambios que hagas abajo se reflejan aquí al instante. Guarda para aplicarlos en la web.")} </p>
       </div>
 
       <div className="site-settings-live__grid">
         <div className="site-settings-live__card">
           <div className="site-settings-live__card-head">
-            <span className="site-settings-live__badge">Ícono del sitio</span>
-            <span className="site-settings-live__hint">Pestaña del navegador</span>
+            <span className="site-settings-live__badge">{tAdmin("Ícono del sitio")}</span>
+            <span className="site-settings-live__hint">{tAdmin("Pestaña del navegador")}</span>
           </div>
 
           <div className="site-settings-live__browser" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function SiteSettingsLiveField() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={faviconSrc} alt="" />
                 </span>
-                <span className="site-settings-live__tab-title">MAGIE Facility Service</span>
+                <span className="site-settings-live__tab-title">{tAdmin("MAGIE Facility Service")}</span>
                 <span className="site-settings-live__tab-close">×</span>
               </div>
             </div>
@@ -116,36 +116,35 @@ export default function SiteSettingsLiveField() {
           </div>
 
           <p className="site-settings-live__note">
-            {companyLogo ? "La pestaña utiliza el encuadre circular del logotipo de la empresa." : "Este ícono se usa cuando no hay un logotipo de empresa seleccionado."}
+            {companyLogo ? tAdmin("La pestaña utiliza el encuadre circular del logotipo de la empresa.") : tAdmin("Este ícono se usa cuando no hay un logotipo de empresa seleccionado.")}
           </p>
         </div>
 
         <div className="site-settings-live__card">
           <div className="site-settings-live__card-head">
             <span className="site-settings-live__badge site-settings-live__badge--wa">WhatsApp</span>
-            <span className="site-settings-live__hint">Mensaje inicial</span>
+            <span className="site-settings-live__hint">{tAdmin("Mensaje inicial")}</span>
           </div>
 
           <div className="site-settings-live__wa" aria-hidden="true">
             <div className="site-settings-live__wa-top">
               <div className="site-settings-live__wa-avatar">
-                <span>MG</span>
+                <span>{tAdmin("MG")}</span>
               </div>
               <div className="site-settings-live__wa-meta">
-                <strong>MAGIE Facility Service</strong>
-                <span>en línea</span>
+                <strong>{tAdmin("MAGIE Facility Service")}</strong>
+                <span>{tAdmin("en línea")}</span>
               </div>
             </div>
             <div className="site-settings-live__wa-body">
               <div className="site-settings-live__wa-bubble">
                 <p>{message}</p>
-                <span className="site-settings-live__wa-time">
-                  Ahora <span className="site-settings-live__wa-ticks">{"✓✓"}</span>
+                <span className="site-settings-live__wa-time"> {tAdmin("Ahora")} <span className="site-settings-live__wa-ticks">{"✓✓"}</span>
                 </span>
               </div>
             </div>
             <div className="site-settings-live__wa-compose">
-              <span>Escribe un mensaje</span>
+              <span>{tAdmin("Escribe un mensaje")}</span>
               <span className="site-settings-live__wa-send" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                   <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
@@ -154,9 +153,7 @@ export default function SiteSettingsLiveField() {
             </div>
           </div>
 
-          <p className="site-settings-live__note">
-            Este es el mensaje que verán las personas al abrir WhatsApp desde tu web.
-          </p>
+          <p className="site-settings-live__note"> {tAdmin("Este es el mensaje que verán las personas al abrir WhatsApp desde tu web.")} </p>
         </div>
       </div>
     </section>

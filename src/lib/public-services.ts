@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Service } from "@/payload-types";
@@ -24,7 +24,7 @@ export async function publicServiceCategories(
   return result.docs.filter((category) => category.name);
 }
 
-export async function publicServices(locale: Locale = "es") {
+export async function publicServices(locale: Locale = defaultLocale) {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "services",
@@ -75,7 +75,7 @@ export const publicServiceGroups = cache(async (locale: Locale) => {
 
 export type PublicServiceGroup = Awaited<ReturnType<typeof publicServiceGroups>>[number];
 
-export const publicService = cache(async (slug: string, locale: Locale = "es") => {
+export const publicService = cache(async (slug: string, locale: Locale = defaultLocale) => {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "services",

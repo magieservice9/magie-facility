@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { isLocale } from "@/i18n/config";
+import { defaultLocale, isLocale } from "@/i18n/config";
 import { mascotMessages } from "@/i18n/mascot-messages";
 import { publicMessages } from "@/i18n/public-messages";
 import { contactSegments } from "@/lib/menu-routes";
@@ -46,7 +46,7 @@ export default function FloatingWhatsApp({
   defaultMessage?: string | null;
 }) {
   const segment = usePathname().split("/")[1];
-  const locale = isLocale(segment) ? segment : "es";
+  const locale = isLocale(segment) ? segment : defaultLocale;
   const copy = publicMessages[locale];
   const m = mascotMessages[locale];
   const panelId = useId();

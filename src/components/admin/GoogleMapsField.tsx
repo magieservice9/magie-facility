@@ -1,4 +1,5 @@
 'use client';
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import {useEffect, useRef, useState, type ChangeEvent} from 'react';
 import {TextInput, useField, useFormFields} from '@payloadcms/ui';
@@ -8,6 +9,7 @@ import {mapEmbedURL, mapAddressReviewKey, type MapAddressMode, type MapLocation}
 import './google-maps-field.scss';
 
 const GoogleMapsField: TextFieldClientComponent = ({path, readOnly}) => {
+  const tAdmin = useAdminText()
   const {value, initialValue, setValue, disabled, showError, errorMessage} = useField<string>({path});
   const savedQuery = useFormFields(([fields]) => fields.googleMapsQuery?.value) as string | undefined;
   const savedURL = useFormFields(([fields]) => fields.googleMapsResolvedUrl?.value) as string | undefined;
@@ -20,7 +22,7 @@ const GoogleMapsField: TextFieldClientComponent = ({path, readOnly}) => {
   const [error, setError] = useState('');
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
-  const selected = checked?.source === value ? checked.location : value === initialValue && savedQuery && savedURL ? {query: savedQuery, url: savedURL, label: 'Ubicación guardada'} : undefined;
+  const selected = checked?.source === value ? checked.location : value === initialValue && savedQuery && savedURL ? {query: savedQuery, url: savedURL, label: tAdmin("Ubicación guardada")} : undefined;
   const locked = Boolean(readOnly || disabled);
   const message = error || (showError ? errorMessage : undefined);
   const pending = value !== initialValue;
@@ -39,39 +41,39 @@ const GoogleMapsField: TextFieldClientComponent = ({path, readOnly}) => {
     try {
       const response = await fetch('/api/globals/company-settings/resolve-map', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url: source}), signal: controller.signal});
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'No pudimos comprobar la ubicación.');
+      if (!response.ok) throw new Error(result.error || tAdmin("No pudimos comprobar la ubicación."));
       if (!controller.signal.aborted) setChecked({source, location: result});
     } catch (failure) {
-      if (!controller.signal.aborted) {setChecked(undefined); setError(failure instanceof Error ? failure.message : 'Vuelve a intentar la comprobación.');}
+      if (!controller.signal.aborted) {setChecked(undefined); setError(failure instanceof Error ? tAdmin(failure.message) : tAdmin("Vuelve a intentar la comprobación."));}
     } finally {if (!controller.signal.aborted) setChecking(false);}
   }
 
   return <section className="company-map-field" aria-labelledby={`${path}-heading`}>
     <div className="company-map-field__heading">
-      <h3 id={`${path}-heading`}><MapPin size={20} aria-hidden="true"/> Ubicación en Google Maps</h3>
-      <a className="company-map-field__open" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Abrir Google Maps <ExternalLink size={16} aria-hidden="true"/><span className="company-map-field__sr"> (abre en otra pestaña)</span></a>
+      <h3 id={`${path}-heading`}><MapPin size={20} aria-hidden="true"/> {tAdmin("Ubicación en Google Maps")}</h3>
+      <a className="company-map-field__open" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">{tAdmin("Abrir Google Maps")} <ExternalLink size={16} aria-hidden="true"/><span className="company-map-field__sr"> {tAdmin("(abre en otra pestaña)")}</span></a>
     </div>
-    <p className="company-map-field__guide">Busca y selecciona el lugar en Google Maps. Pulsa <strong>Compartir → Copiar enlace</strong>, pégalo aquí y guarda los cambios.</p>
+    <p className="company-map-field__guide">{tAdmin("Busca y selecciona el lugar en Google Maps. Pulsa")} <strong>{tAdmin("Compartir → Copiar enlace")}</strong>{tAdmin(", pégalo aquí y guarda los cambios.")}</p>
     <div className="company-map-field__input">
-      <TextInput path={path} label="Enlace del lugar" value={value || ''} placeholder="https://maps.app.goo.gl/…" readOnly={locked} showError={Boolean(message)} Error={message ? <p role="alert" data-admin-field-error className="company-map-field__error">{message}</p> : undefined} onChange={(event: ChangeEvent<HTMLInputElement>) => {
+      <TextInput path={path} label={tAdmin("Enlace del lugar")} value={value || ''} placeholder="https://maps.app.goo.gl/…" readOnly={locked} showError={Boolean(message)} Error={message ? <p role="alert" data-admin-field-error className="company-map-field__error">{message}</p> : undefined} onChange={(event: ChangeEvent<HTMLInputElement>) => {
         request.current?.abort(); setChecking(false); setError(''); setChecked(undefined); setReviewedFor(null); setValue(event.target.value);
       }}/>
-      <button className="company-map-field__check" type="button" disabled={locked || !value?.trim() || checking} onClick={checkLocation}>{checking ? 'Comprobando…' : 'Comprobar ubicación'}</button>
+      <button className="company-map-field__check" type="button" disabled={locked || !value?.trim() || checking} onClick={checkLocation}>{checking ? tAdmin('Comprobando…') : tAdmin("Comprobar ubicación")}</button>
     </div>
 
-    {checking && <p role="status">Estamos leyendo el lugar que compartiste…</p>}
+    {checking && <p role="status">{tAdmin("Estamos leyendo el lugar que compartiste…")}</p>}
     {selected ? <div className="company-map-field__preview">
-      <iframe key={selected.query} title="Vista previa de la ubicación de la empresa" src={mapEmbedURL(selected.query)} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
-      <div><p role="status"><strong>{pending ? 'Vista previa lista.' : 'Ubicación guardada.'}</strong> {pending && (needsReview ? 'Confirma la opción de dirección antes de guardar.' : 'Pulsa Guardar arriba para aplicarla en Contacto.')}</p><a href={selected.url} target="_blank" rel="noopener noreferrer">Ver el lugar en Google Maps <ExternalLink size={14} aria-hidden="true"/></a></div>
-    </div> : <p className="company-map-field__hint">{value?.trim() ? 'Puedes comprobar el lugar antes de guardar. Si el enlace no es válido, te indicaremos cómo corregirlo.' : 'Sin enlace se utiliza la dirección escrita más abajo.'}</p>}
+      <iframe key={selected.query} title={tAdmin("Vista previa de la ubicación de la empresa")} src={mapEmbedURL(selected.query)} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
+      <div><p role="status"><strong>{pending ? tAdmin("Vista previa lista.") : tAdmin("Ubicación guardada.")}</strong> {pending && (needsReview ? tAdmin("Confirma la opción de dirección antes de guardar.") : tAdmin("Pulsa Guardar arriba para aplicarla en Contacto."))}</p><a href={selected.url} target="_blank" rel="noopener noreferrer">{tAdmin("Ver el lugar en Google Maps")} <ExternalLink size={14} aria-hidden="true"/></a></div>
+    </div> : <p className="company-map-field__hint">{value?.trim() ? tAdmin("Puedes comprobar el lugar antes de guardar. Si el enlace no es válido, te indicaremos cómo corregirlo.") : tAdmin("Sin enlace se utiliza la dirección escrita más abajo.")}</p>}
     <fieldset className="company-map-field__visibility" disabled={locked}>
-      <legend>¿Cómo quieres mostrar la ubicación?</legend>
-      <label><input type="radio" name={`${path}-visibility`} value="address" checked={mode === 'address'} onChange={() => {setMode('address'); setReviewedFor(null);}}/><span><strong>Mostrar dirección</strong><small>Muestra el texto escrito más abajo en Contacto y en el pie de página.</small></span></label>
-      <label><input type="radio" name={`${path}-visibility`} value="map-only" checked={mode === 'map-only'} onChange={() => setMode('map-only')} onClick={() => {setMode('map-only'); setReviewedFor(mapAddressReviewKey('map-only', value || ''));}}/><span><strong>Mostrar solo el mapa</strong><small>Oculta la dirección escrita en la web. Los datos se conservan para editarlos después.</small></span></label>
+      <legend>{tAdmin("¿Cómo quieres mostrar la ubicación?")}</legend>
+      <label><input type="radio" name={`${path}-visibility`} value="address" checked={mode === 'address'} onChange={() => {setMode('address'); setReviewedFor(null);}}/><span><strong>{tAdmin("Mostrar dirección")}</strong><small>{tAdmin("Muestra el texto escrito más abajo en Contacto y en el pie de página.")}</small></span></label>
+      <label><input type="radio" name={`${path}-visibility`} value="map-only" checked={mode === 'map-only'} onChange={() => setMode('map-only')} onClick={() => {setMode('map-only'); setReviewedFor(mapAddressReviewKey('map-only', value || ''));}}/><span><strong>{tAdmin("Mostrar solo el mapa")}</strong><small>{tAdmin("Oculta la dirección escrita en la web. Los datos se conservan para editarlos después.")}</small></span></label>
     </fieldset>
-    {needsReview && <div className="company-map-field__review" role="status"><strong>Revisa la ubicación antes de guardar.</strong><p>{mode === 'address' ? 'Corrige la dirección, código postal, ciudad y país de abajo si es necesario. Después confirma que corresponden al lugar seleccionado.' : 'Selecciona Mostrar solo el mapa para confirmar que no deseas publicar la dirección escrita.'}</p>{mode === 'address' && <><p className="company-map-field__address">{address || 'Aún no hay una dirección escrita.'}</p><button type="button" className="company-map-field__check" disabled={locked || !hasAddress} onClick={() => setReviewedFor(reviewKey)}>Confirmar dirección</button>{!hasAddress && <p>Escribe una dirección o ciudad, o elige mostrar solo el mapa.</p>}</>}</div>}
-    {requiresReview && !needsReview && <p role="status" className="company-map-field__hint">Opción confirmada. Pulsa Guardar para actualizar el mapa y su presentación juntos.</p>}
-    <p className="company-map-field__hint">El punto depende del enlace de Google Maps. Corregir la dirección escrita no mueve ese punto. Hasta guardar los cambios, la web mantiene la ubicación anterior.</p>
+    {needsReview && <div className="company-map-field__review" role="status"><strong>{tAdmin("Revisa la ubicación antes de guardar.")}</strong><p>{mode === 'address' ? tAdmin("Corrige la dirección, código postal, ciudad y país de abajo si es necesario. Después confirma que corresponden al lugar seleccionado.") : tAdmin("Selecciona Mostrar solo el mapa para confirmar que no deseas publicar la dirección escrita.")}</p>{mode === 'address' && <><p className="company-map-field__address">{address || tAdmin("Aún no hay una dirección escrita.")}</p><button type="button" className="company-map-field__check" disabled={locked || !hasAddress} onClick={() => setReviewedFor(reviewKey)}>{tAdmin("Confirmar dirección")}</button>{!hasAddress && <p>{tAdmin("Escribe una dirección o ciudad, o elige mostrar solo el mapa.")}</p>}</>}</div>}
+    {requiresReview && !needsReview && <p role="status" className="company-map-field__hint">{tAdmin("Opción confirmada. Pulsa Guardar para actualizar el mapa y su presentación juntos.")}</p>}
+    <p className="company-map-field__hint">{tAdmin("El punto depende del enlace de Google Maps. Corregir la dirección escrita no mueve ese punto. Hasta guardar los cambios, la web mantiene la ubicación anterior.")}</p>
   </section>;
 };
 export default GoogleMapsField;

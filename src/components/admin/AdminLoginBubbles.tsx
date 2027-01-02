@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "./useAdminText";
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -60,6 +61,7 @@ function Bubble({ track, radius, seconds, delay }: (typeof bubbles)[number]) {
 }
 
 export default function AdminLoginBubbles({ children }: { children: ReactNode }) {
+  const tAdmin = useAdminText()
   const pathname = usePathname();
   const [surface, setSurface] = useState<Element | null>(null);
 
@@ -72,10 +74,10 @@ export default function AdminLoginBubbles({ children }: { children: ReactNode })
   return (
     <>
       {children}
-      {resetHeader && createPortal(<p>{adminPasswordRequirements}</p>, resetHeader)}
+      {resetHeader && createPortal(<p>{tAdmin(adminPasswordRequirements)}</p>, resetHeader)}
       {resetHeader && <AdminPasswordVisibility key={pathname} reset />}
       {firstUserForm && createPortal(
-        <p className="magie-first-user-password-help">{adminPasswordRequirements}</p>,
+        <p className="magie-first-user-password-help">{tAdmin(adminPasswordRequirements)}</p>,
         firstUserForm,
       )}
       {surface && createPortal(

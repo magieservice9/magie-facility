@@ -1,11 +1,13 @@
 'use client'
 
 import {useCallback,useEffect,useState} from 'react'
+import {defaultLocale,isLocale,type Locale} from '@/i18n/config'
 import type {Page} from '@/payload-types'
 import {visualChannel} from '@/lib/visual-editor'
 import {isRecordAdminHref} from '@/lib/record-visual-editor'
 
 export function useVisualPage(initialPage: Page) {
+  const [language,setLanguage] = useState<Locale>(defaultLocale)
   const [page,setPage] = useState(initialPage)
   const [editable,setEditable] = useState(true)
   const send = useCallback((data: Record<string,unknown>) => {
@@ -18,6 +20,7 @@ export function useVisualPage(initialPage: Page) {
       if (event.data.type === 'connect') { send({type:'ready'}); return }
       if (event.data.type === 'state' && event.data.page?.id === initialPage.id) {
         setPage(previous => ({...previous,...event.data.page} as Page))
+        if (isLocale(event.data.language)) setLanguage(event.data.language)
         setEditable(event.data.editable === true)
       }
     }
@@ -38,5 +41,5 @@ export function useVisualPage(initialPage: Page) {
     }
   },[initialPage.id,send])
 
-  return {page,editable,send}
+  return {page,editable,send,language}
 }

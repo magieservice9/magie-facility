@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { locales, type Locale } from "@/i18n/config";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import {
   mainRoutes,
   pagePath,
@@ -211,7 +211,7 @@ export async function publicCatalogPage(locale: Locale) {
 }
 
 export async function publicCatalogPath(
-  locale: Locale = "es",
+  locale: Locale = defaultLocale,
 ): Promise<string> {
   const page = await publicCatalogPage(locale);
   if (!page) return "/" + locale + "/" + serviceSegments[locale];

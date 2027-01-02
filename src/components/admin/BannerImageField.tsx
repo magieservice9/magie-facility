@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { FieldPathContext, useFormFields } from "@payloadcms/ui";
 import { VersionedImageField } from "./VersionedImageField";
@@ -9,6 +10,7 @@ import type {
 
 // El dato sigue siendo pages.heroImage: solo cambia su ubicación en el formulario.
 export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
+  const tAdmin = useAdminText()
   return (
     <FieldPathContext value="heroImage"><VersionedImageField
       path="heroImage"
@@ -18,11 +20,11 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
         name: "heroImage",
         type: "upload",
         relationTo: "media",
-        label: "Fotografía del banner",
+        label: tAdmin("Fotografía del banner"),
         admin: {
           sortOptions: "-updatedAt",
           description:
-            "Esta imagen se muestra únicamente en el banner de presentación. Si la quitas, se muestra el espacio Imagen pendiente.",
+            tAdmin("Esta imagen se muestra únicamente en el banner de presentación. Si la quitas, se muestra el espacio Imagen pendiente."),
         },
       }}
     /></FieldPathContext>
@@ -30,8 +32,9 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
 };
 
 export const PageHeroImageField: UploadFieldClientComponent = (props) => {
+  const tAdmin = useAdminText()
   const design = useFormFields(([fields]) => fields.pageDesign?.value);
   if (design === "why-choose-us") return null;
-  const field = design === "home" ? { ...props.field, label: "Imagen para compartir Inicio en redes sociales" } : design === "about" ? { ...props.field, label: "Fotografía del banner" } : props.field;
+  const field = design === "home" ? { ...props.field, label: tAdmin("Imagen para compartir Inicio en redes sociales") } : design === "about" ? { ...props.field, label: tAdmin("Fotografía del banner") } : props.field;
   return <VersionedImageField {...props} field={field} />;
 };

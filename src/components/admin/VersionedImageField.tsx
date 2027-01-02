@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { UploadField, useAuth, useDocumentDrawer, useField, useListDrawer, WatchCondition } from "@payloadcms/ui";
 import type { CollectionSlug, UploadFieldClientComponent, UploadFieldClientProps } from "payload";
@@ -7,6 +8,7 @@ import "./versioned-image-field.css";
 const mediaCollections: CollectionSlug[] = ["media"];
 
 function ImageField(props: UploadFieldClientProps) {
+  const tAdmin = useAdminText()
   const { value, setValue, disabled, path, filterOptions } = useField<number | string | { id?: number | string } | null>({
     potentiallyStalePath: props.path,
   });
@@ -24,11 +26,11 @@ function ImageField(props: UploadFieldClientProps) {
       {hasImage && !readOnly && (
         <>
           <div className="magie-versioned-image__actions">
-            {canCreate && <button type="button" onClick={createImage.openDrawer}>Subir nueva imagen</button>}
-            <button type="button" onClick={library.openDrawer}>Elegir otra imagen</button>
-            {!props.field.required && <button type="button" className="magie-versioned-image__remove" onClick={() => setValue(null)}>Quitar imagen</button>}
+            {canCreate && <button type="button" onClick={createImage.openDrawer}>{tAdmin("Subir nueva imagen")}</button>}
+            <button type="button" onClick={library.openDrawer}>{tAdmin("Elegir otra imagen")}</button>
+            {!props.field.required && <button type="button" className="magie-versioned-image__remove" onClick={() => setValue(null)}>{tAdmin("Quitar imagen")}</button>}
           </div>
-          <p className="magie-versioned-image__note">Al publicar, las versiones anteriores conservan la imagen que tenían asignada.</p>
+          <p className="magie-versioned-image__note">{tAdmin("Al publicar, las versiones anteriores conservan la imagen que tenían asignada.")}</p>
           <Library allowCreate={false} onSelect={({ doc }) => {
             if (typeof doc.id === "number" || typeof doc.id === "string") setValue(doc.id);
             library.closeDrawer();

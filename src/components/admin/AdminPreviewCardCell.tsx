@@ -1,4 +1,5 @@
 'use client'
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useEffect, useRef, useState, type RefObject, type SyntheticEvent } from 'react'
 import { useListDrawerContext } from '@payloadcms/ui'
@@ -113,6 +114,7 @@ const pageCopyKeys: Record<string, string[]> = {
 }
 
 export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: DefaultCellComponentProps) {
+  const tAdmin = useAdminText()
   const { isInDrawer, onSelect } = useListDrawerContext()
   const row = rowData as RecordValue
   const id = typeof row.id === 'string' || typeof row.id === 'number' ? row.id : undefined
@@ -183,7 +185,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const rawTitle = collectionSlug === 'service-categories' ? row.name
     : collectionSlug === 'media' ? row.alt || row.filename
     : row.title || row.filename || row.alt
-  const title = textValue(rawTitle) || 'Contenido sin título'
+  const title = textValue(rawTitle) || tAdmin("Contenido sin título")
   const pageGroupKeys: Record<string, string> = {
     home: 'home',
     about: 'about',
@@ -205,13 +207,13 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   if (collectionSlug === 'external-media') {
     const url = textValue(row.url)
     const video = videoEmbed(url)
-    provider = video?.label || 'Enlace multimedia'
+    provider = video?.label || tAdmin("Enlace multimedia")
     previewURL = video?.thumbnail || ''
     previewAlt = title
     description = url ? (() => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } })() : ''
   } else if (collectionSlug === 'home-videos') {
     isVideoFile = true
-    provider = 'Video de portada'
+    provider = tAdmin("Video de portada")
     sources = uploadPreviewSources({ ...row, thumbnailURL: undefined }, 'home-videos')
     previewURL = sources[0] || ''
     description = textValue(row.filename)
@@ -219,11 +221,11 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     description = shorten(textValue(row.summary))
     if (!previewURL && externalVideo?.thumbnail) previewURL = externalVideo.thumbnail
     const gallery = Array.isArray(row.gallery) ? row.gallery.length : 0
-    provider = gallery ? `${gallery} ${gallery === 1 ? 'foto' : 'fotos'}` : external ? 'Video o enlace' : ''
+    provider = gallery ? `${gallery} ${gallery === 1 ? tAdmin('foto') : tAdmin('fotos')}` : external ? tAdmin("Video o enlace") : ''
   } else if (collectionSlug === 'pages') {
-    provider = pageDesignLabels[design] || 'Página del sitio'
+    provider = tAdmin(pageDesignLabels[design] || "") || tAdmin("Página del sitio")
     const groupCopy = (pageCopyKeys[design] || []).map((key) => textValue(pageGroup?.[key])).find(Boolean) || ''
-    description = shorten(textValue(row.seoDescription) || textValue(row.content) || groupCopy || pageDescriptions[design] || 'Página del sitio MAGIE.')
+    description = shorten(textValue(row.seoDescription) || textValue(row.content) || groupCopy || tAdmin(pageDescriptions[design] || "") || tAdmin("Página del sitio MAGIE."))
     if (isHomePage) {
       previewURL = homeVideoURL || homeVideoFileUrl(loadedHomeVideo?.filename) || defaultHomeBannerVideo
       isVideoFile = true
@@ -237,7 +239,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   } else if (collectionSlug === 'service-categories') {
     description = shorten(textValue(row.description))
   } else if (collectionSlug === 'services') {
-    category = textValue(serviceCategory?.name) || (row.category ? 'Categoría asignada' : '')
+    category = textValue(serviceCategory?.name) || (row.category ? tAdmin("Categoría asignada") : '')
     description = shorten(textValue(row.summary))
   } else if (collectionSlug === 'media') {
     sources = [...(id !== undefined ? [`/api/media/${id}/thumbnail`] : []), ...uploadPreviewSources(row, 'media')]
@@ -266,9 +268,9 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
         <FilePreview
           key={sources.join('|')}
           sources={sources}
-          alt={isHomePage ? `Vista previa de ${title}` : previewAlt}
+          alt={isHomePage ? `${tAdmin("Vista previa de")} ${title}` : previewAlt}
           video={isVideoFile}
-          unavailable={fileCollection ? 'Archivo no disponible' : provider || 'MAGIE'}
+          unavailable={fileCollection ? tAdmin("Archivo no disponible") : provider || 'MAGIE'}
           homePreview={isHomePage ? homePreview : undefined}
         />
         {provider && <span className="magie-admin-card__badge">{provider}</span>}

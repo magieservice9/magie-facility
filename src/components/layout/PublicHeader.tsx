@@ -12,7 +12,7 @@ import {
   type MenuEntry,
 } from "@/lib/menu-routes";
 
-import { isLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { rememberLanguageScroll, restoreLanguageScroll } from "@/lib/language-scroll";
 import { publicMessages } from "@/i18n/public-messages";
@@ -91,7 +91,7 @@ export default function PublicHeader({
 }) {
   const pathname = usePathname();
   const segment = pathname.split("/")[1];
-  const locale = isLocale(segment) ? segment : "es";
+  const locale = isLocale(segment) ? segment : defaultLocale;
   const t = publicMessages[locale];
   const whatsapp = phone ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   const [scrolled, setScrolled] = useState(false);

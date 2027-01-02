@@ -1,4 +1,7 @@
 'use client'
+import { useTranslation } from '@payloadcms/ui'
+import { useAdminText } from "@/components/admin/useAdminText";
+import { defaultLocale } from "@/i18n/config";
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
@@ -34,15 +37,17 @@ const catalogSections = {
 const contactLocationSections = {title: 'Visita y ubicación', tabs: ['Visita y ubicación'], fields: ['showVisit', 'showMap']}
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
+  const tAdmin = useAdminText()
+  const { i18n: { language } } = useTranslation()
   const {id} = useDocumentInfo()
   const currentLocale = useLocale()
-  const locale = currentLocale?.code || 'es'
+  const locale = currentLocale?.code || defaultLocale
   const [fields] = useAllFormFields()
   const isContact = fields.pageDesign?.value === 'contact'
   const isAbout = fields.pageDesign?.value === 'about'
   const design=String(fields.pageDesign?.value)
   const previewKind = design==='why-choose-us' ? 'why' : design
-  const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
+  const previewTitles:Record<string,string>={why:tAdmin("¿Por qué elegirnos?"),contact:tAdmin("Contacto"),about:tAdmin("Nuestra Empresa"),home:tAdmin("Inicio"),services:tAdmin("Servicios"),projects:tAdmin("Trabajos realizados")}
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
   readOnly = Boolean(readOnly || disabled)
   const processing = useFormProcessing()
@@ -62,10 +67,10 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const sendState = useCallback(() => {
     const data = getData()
     iframe.current?.contentWindow?.postMessage({
-      channel: visualChannel, type: 'state', editable: editable && !readOnly && !processing,
+      channel: visualChannel, type: 'state', language, editable: editable && !readOnly && !processing,
       page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about, home:data.home, homeContent:data.homeContent, servicesContent:data.servicesContent, projectsContent:data.projectsContent},
     }, window.location.origin)
-  }, [getData, id, editable, readOnly, processing])
+  }, [getData, id, editable, readOnly, processing, language])
 
   const connectFrame = useCallback(() => {
     iframe.current?.contentWindow?.postMessage({channel: visualChannel, type: 'connect'}, window.location.origin)
@@ -144,31 +149,31 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
 
   if (design==='standard') return <RecordVisualEditor kind="standard" readOnly={readOnly}/>
   if (!['why-choose-us','contact','about','home','services','projects'].includes(design)) return null
-  if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
+  if (!id) return <p className="why-visual-new">{tAdmin("Guarda primero la nueva página para abrir su editor visual.")}</p>
 
   return <VisualEditorWorkspace
     visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
     editable={editable} onEditableChange={setEditable}
     settings={<>
-        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => {setPanel(panel === 'socialPreview' ? undefined : 'socialPreview');setImageOpen(false)}}>Vista previa de redes sociales</button>
-        {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
-        {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
-        {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
-        {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
-          {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video del banner</button>}
-          {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
-          {isAbout && <button type="button" disabled={readOnly || processing} onClick={() => openImage('heroImage')}>Fotografía del banner</button>}
-          {isAbout && <button type="button" aria-expanded={panel === aboutIntroMediaPath} onClick={() => {setPanel(panel === aboutIntroMediaPath ? undefined : aboutIntroMediaPath);setImageOpen(false)}}>Presentación multimedia</button>}
+        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => {setPanel(panel === 'socialPreview' ? undefined : 'socialPreview');setImageOpen(false)}}>{tAdmin("Vista previa de redes sociales")}</button>
+        {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">{tAdmin("Datos de la empresa ↗")}</a>}
+        {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>{tAdmin("Visita y ubicación")}</button>}
+        {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar servicios ↗")}</a>}
+        {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">{tAdmin("Administrar trabajos ↗")}</a>}
+          {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>{tAdmin("Cambiar video del banner")}</button>}
+          {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>{tAdmin("Tipografía del sitio")}</button>}
+          {isAbout && <button type="button" disabled={readOnly || processing} onClick={() => openImage('heroImage')}>{tAdmin("Fotografía del banner")}</button>}
+          {isAbout && <button type="button" aria-expanded={panel === aboutIntroMediaPath} onClick={() => {setPanel(panel === aboutIntroMediaPath ? undefined : aboutIntroMediaPath);setImageOpen(false)}}>{tAdmin("Presentación multimedia")}</button>}
     </>}
   >
     {visual && <>
       {panel === 'socialPreview' ? <SocialPreviewEditor readOnly={readOnly || processing} onClose={() => setPanel(undefined)} /> : panel === homeVideoPath ? (
         <section className="why-visual-image-panel" aria-labelledby="home-banner-video-title">
-          <div><h3 id="home-banner-video-title">Video del banner</h3><button ref={closeImage} type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
-          <p>Selecciona un video de la biblioteca o sube un archivo MP4 o WebM. Guarda un borrador o publica para conservar el cambio.</p>
+          <div><h3 id="home-banner-video-title">{tAdmin("Video del banner")}</h3><button ref={closeImage} type="button" onClick={() => setPanel(undefined)}>{tAdmin("Cerrar")}</button></div>
+          <p>{tAdmin("Selecciona un video de la biblioteca o sube un archivo MP4 o WebM. Guarda un borrador o publica para conservar el cambio.")}</p>
           <FieldPathContext value={homeVideoPath}>
             <UploadField path={homeVideoPath} schemaPath="pages.home.heroVideo" readOnly={readOnly || processing} field={{
-              name: 'heroVideo', type: 'upload', relationTo: 'home-videos', label: 'Seleccionar o subir video',
+              name: 'heroVideo', type: 'upload', relationTo: 'home-videos', label: tAdmin("Seleccionar o subir video"),
               admin: { sortOptions: '-updatedAt' },
             }} />
           </FieldPathContext>
@@ -176,8 +181,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       ) : panel === aboutIntroMediaPath ? (
         <section className="why-visual-image-panel" aria-labelledby="about-intro-media-title">
           <div>
-            <h3 id="about-intro-media-title">¿Quiénes somos? · Imágenes o video</h3>
-            <button type="button" className="why-visual-panel-close" aria-label="Cerrar presentación multimedia" onClick={() => setPanel(undefined)}><span aria-hidden="true">×</span></button>
+            <h3 id="about-intro-media-title">{tAdmin("¿Quiénes somos? · Imágenes o video")}</h3>
+            <button type="button" className="why-visual-panel-close" aria-label={tAdmin("Cerrar presentación multimedia")} onClick={() => setPanel(undefined)}><span aria-hidden="true">×</span></button>
           </div>
           <FieldPathContext value={aboutIntroMediaPath}>
             <SelectField path={aboutIntroMediaPath} field={aboutIntroMediaField} readOnly={readOnly || processing} />
@@ -189,25 +194,25 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           ) : (['about.firstImage', 'about.secondImage'] as const).map(path => (
             <FieldPathContext key={path} value={path}>
               <VersionedImageField path={path} schemaPath={`pages.${path}`} readOnly={readOnly || processing} field={{
-                name: path.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: aboutImageLabels[path],
+                name: path.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: tAdmin(aboutImageLabels[path]),
               }} />
             </FieldPathContext>
           ))}
         </section>
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
       {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
-        <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
+        <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? tAdmin("Imagen de presentación") : tAdmin(aboutImageLabels[imagePath])}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>{tAdmin("Cerrar selección")}</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><VersionedImageField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
-          name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
-          admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},
+          name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: tAdmin("Elige o sube una fotografía"),
+          admin: {sortOptions: '-updatedAt', description: tAdmin("La selección se guarda al guardar el borrador o publicar la página.")},
         }} /></FieldPathContext>
       </section>}
-      {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
+      {!ready && <p className="why-visual-loading" role="status">{tAdmin("Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.")}</p>}
       <div className="why-visual-workspace">
         {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} pageId={Number(id)} onClose={() => setTypographyOpen(false)} />}
         <div className="why-visual-canvas" data-mobile={mobile}>
           <iframe
-            key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}
+            key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`${tAdmin("Página editable")}: ${previewTitles[previewKind]}`}
             src={`/${locale}/editor/${previewKind}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
             referrerPolicy="same-origin"
             allow="autoplay; fullscreen"

@@ -7,9 +7,9 @@ import './contact-visual-frame.css'
 import {PageVisualContext} from './PageVisualContext'
 
 export default function ContactVisualFrame(props: ContactViewProps) {
-  const {page,editable,send} = useVisualPage(props.page)
+  const {page,editable,send,language} = useVisualPage(props.page)
   return <div className={editable ? 'why-visual-frame contact-visual-frame is-editing' : 'why-visual-frame contact-visual-frame'}>
-    <PageVisualContext.Provider value={{page,editable,locale:props.locale,send}}>
+    <PageVisualContext.Provider value={{page,editable,locale:props.locale,send,language}}>
       <ContactPageView {...props} page={page} controls={{editable,page,onChange:(path,value)=>send({type:'change',path,value})}} />
     </PageVisualContext.Provider>
   </div>

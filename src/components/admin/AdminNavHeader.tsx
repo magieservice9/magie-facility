@@ -1,4 +1,6 @@
 'use client'
+import AdminLanguage from "./AdminLanguage";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { Link, useNav } from '@payloadcms/ui'
 import { usePathname } from 'next/navigation'
@@ -10,6 +12,7 @@ import { adminLogo } from '@/components/layout/AdminBrand'
 let sidebarScrollTop = 0
 
 export default function AdminNavHeader() {
+  const tAdmin = useAdminText()
   const pathname = usePathname()
   const { setNavOpen } = useNav()
   const headerRef = useRef<HTMLDivElement>(null)
@@ -50,8 +53,9 @@ export default function AdminNavHeader() {
     <div ref={headerRef} className="magie-admin-nav">
       <div className="magie-admin-nav__brand">
         <img src={adminLogo} alt="" width={43} height={43} />
-        <span><strong>MAGIE</strong><span>Gestión del sitio web</span></span>
+        <span><strong>MAGIE</strong><span>{tAdmin("Gestión del sitio web")}</span></span>
       </div>
+      <AdminLanguage />
       <Link
         href="/admin"
         className="magie-admin-nav__home"
@@ -63,9 +67,7 @@ export default function AdminNavHeader() {
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
-        </svg>
-        Inicio del panel
-      </Link>
+        </svg> {tAdmin("Inicio del panel")} </Link>
     </div>
   )
 }

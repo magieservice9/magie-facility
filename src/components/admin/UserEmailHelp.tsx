@@ -1,10 +1,12 @@
 'use client'
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import AdminPasswordVisibility from './AdminPasswordVisibility'
 
 export function UserEmailHelp() {
+  const tAdmin = useAdminText()
   const anchor = useRef<HTMLSpanElement>(null)
   const [field, setField] = useState<HTMLElement | null>(null)
 
@@ -32,9 +34,7 @@ export function UserEmailHelp() {
       <span hidden ref={anchor} />
       <AdminPasswordVisibility userForm />
       {field && createPortal(
-        <div className="field-description" id="magie-user-email-help">
-          Usaremos este correo para recuperar tu contraseña. Introduce una dirección a la que tengas acceso.
-        </div>,
+        <div className="field-description" id="magie-user-email-help"> {tAdmin("Usaremos este correo para recuperar tu contraseña. Introduce una dirección a la que tengas acceso.")} </div>,
         field,
       )}
     </>

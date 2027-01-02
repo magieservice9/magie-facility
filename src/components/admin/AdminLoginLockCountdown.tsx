@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useEffect, useState } from "react";
 
@@ -6,6 +7,7 @@ const storageKey = "magie-login-lock";
 type LoginLock = { email: string; expiresAt: number };
 
 export default function AdminLoginLockCountdown() {
+  const tAdmin = useAdminText()
   const [lock, setLock] = useState<LoginLock | null>(null);
   const [email, setEmail] = useState("");
   const [now, setNow] = useState(0);
@@ -72,8 +74,8 @@ export default function AdminLoginLockCountdown() {
 
   return (
     <div className="magie-login-lock" role="status" aria-live="off">
-      <strong>Acceso temporalmente bloqueado.</strong>
-      <span>Se restablecerá en <b className="magie-login-lock__time">{countdown}</b></span>
+      <strong>{tAdmin("Acceso temporalmente bloqueado.")}</strong>
+      <span>{tAdmin("Se restablecerá en")} <b className="magie-login-lock__time">{countdown}</b></span>
     </div>
   );
 }

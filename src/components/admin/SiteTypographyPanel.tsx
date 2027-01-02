@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useEffect, useId, useState, type RefObject } from "react";
 import {
@@ -17,7 +18,7 @@ function TypographySlider({ label, value, onChange }: { label: string; value: nu
       <span>{label}</span>
       <output aria-hidden="true">{value} %</output>
       <input type="range" min={typographyMin} max={typographyMax} value={value}
-        aria-label={label} aria-valuetext={`${value} por ciento`}
+        aria-label={label} aria-valuetext={`${value} %`}
         onChange={event => onChange(event.currentTarget.valueAsNumber)} />
     </label>
   );
@@ -26,6 +27,7 @@ function TypographySlider({ label, value, onChange }: { label: string; value: nu
 export default function SiteTypographyPanel({ iframe, pageId, onClose }: {
   iframe: RefObject<HTMLIFrameElement | null>; pageId: number; onClose: () => void;
 }) {
+  const tAdmin = useAdminText()
   const titleId = useId();
   const [scope, setScope] = useState<"site" | "page">("site");
   const [savedSite, setSavedSite] = useState<SiteTypography>();
@@ -53,7 +55,7 @@ export default function SiteTypographyPanel({ iframe, pageId, onClose }: {
         setSavedPage(page); setDraftPage(page);
         setScope(page ? "page" : "site");
       } catch {
-        if (!controller.signal.aborted) setMessage("No se pudo cargar la tipografía.");
+        if (!controller.signal.aborted) setMessage(tAdmin("No se pudo cargar la tipografía."));
       }
     }
     void load();
@@ -98,7 +100,7 @@ export default function SiteTypographyPanel({ iframe, pageId, onClose }: {
         const style = iframe.current?.contentDocument?.getElementById(typographyStyleId);
         if (style) style.textContent = typographyStyle(site);
         setSavedSite(site); setDraftSite(site);
-        setMessage("Tamaños generales guardados.");
+        setMessage(tAdmin("Tamaños generales guardados."));
       } else {
         const response = await fetch(`${endpoint}/page-typography`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pageId, typography: draftPage }) });
         if (!response.ok) throw new Error();
@@ -110,31 +112,31 @@ export default function SiteTypographyPanel({ iframe, pageId, onClose }: {
           if (page) for (const [name, value] of Object.entries(pageTypographyVariables(page))) content.style.setProperty(name, String(value));
         }
         setSavedPage(page); setDraftPage(page);
-        setMessage(page ? "Tamaños de esta página guardados." : "Esta página usa los tamaños generales.");
+        setMessage(page ? tAdmin("Tamaños de esta página guardados.") : tAdmin("Esta página usa los tamaños generales."));
       }
-    } catch { setMessage("No se pudo guardar la tipografía. Vuelve a intentarlo."); }
+    } catch { setMessage(tAdmin("No se pudo guardar la tipografía. Vuelve a intentarlo.")); }
     finally { setSaving(false); }
   }
 
   return (
     <section className="why-visual-image-panel site-typography-panel" aria-labelledby={titleId}>
-      <div><h3 id={titleId}>Tipografía</h3><button type="button" className="why-visual-panel-close" aria-label="Cerrar tipografía" title="Cerrar tipografía" disabled={saving} onClick={onClose}>×</button></div>
+      <div><h3 id={titleId}>{tAdmin("Tipografía")}</h3><button type="button" className="why-visual-panel-close" aria-label={tAdmin("Cerrar tipografía")} title={tAdmin("Cerrar tipografía")} disabled={saving} onClick={onClose}>×</button></div>
       {values ? <>
         <fieldset className="site-typography-panel__general" disabled={saving}>
-          <legend className="site-typography-panel__legend">Aplicar a</legend>
+          <legend className="site-typography-panel__legend">{tAdmin("Aplicar a")}</legend>
           <div className="site-typography-panel__presets">
-            <button type="button" aria-pressed={scope === "site"} onClick={() => {setScope("site"); setMessage("");}}>Todo el sitio</button>
-            <button type="button" aria-pressed={scope === "page"} onClick={() => {setScope("page"); setMessage("");}}>Solo esta página</button>
+            <button type="button" aria-pressed={scope === "site"} onClick={() => {setScope("site"); setMessage("");}}>{tAdmin("Todo el sitio")}</button>
+            <button type="button" aria-pressed={scope === "page"} onClick={() => {setScope("page"); setMessage("");}}>{tAdmin("Solo esta página")}</button>
           </div>
-          <p>{scope === "site" ? "Los ajustes propios de cada página conservan prioridad." : draftPage ? "Ajustes propios de esta página." : "Esta página usa los tamaños generales."} Se aplica a los cuatro idiomas.</p>
-          {pageTypographyControls.map(({ name, label }) => <TypographySlider key={name} label={label} value={values[name]} onChange={value => updateSize(name, value)} />)}
+          <p>{scope === "site" ? tAdmin("Los ajustes propios de cada página conservan prioridad.") : draftPage ? tAdmin("Ajustes propios de esta página.") : tAdmin("Esta página usa los tamaños generales.")} {tAdmin("Se aplica a los cuatro idiomas.")}</p>
+          {pageTypographyControls.map(({ name, label }) => <TypographySlider key={name} label={tAdmin(label)} value={values[name]} onChange={value => updateSize(name, value)} />)}
         </fieldset>
         <div className="site-typography-panel__actions">
-          <button type="button" className="site-typography-panel__save" disabled={!changed || saving} onClick={() => void save()}>{saving ? "Guardando…" : "Guardar tipografía"}</button>
-          {scope === "page" ? <button type="button" disabled={!draftPage || saving} onClick={() => {setDraftPage(null); setMessage("");}}>Usar tamaños del sitio</button> :
-            <button type="button" disabled={saving || pageTypographyControls.every(({ name }) => values[name] === typographyDefault)} onClick={() => {setDraftSite(current => current && { ...current, headings: typographyDefault, subheadings: typographyDefault, body: typographyDefault });setMessage("");}}>Restablecer al 100 %</button>}
+          <button type="button" className="site-typography-panel__save" disabled={!changed || saving} onClick={() => void save()}>{saving ? tAdmin("Guardando…") : tAdmin("Guardar tipografía")}</button>
+          {scope === "page" ? <button type="button" disabled={!draftPage || saving} onClick={() => {setDraftPage(null); setMessage("");}}>{tAdmin("Usar tamaños del sitio")}</button> :
+            <button type="button" disabled={saving || pageTypographyControls.every(({ name }) => values[name] === typographyDefault)} onClick={() => {setDraftSite(current => current && { ...current, headings: typographyDefault, subheadings: typographyDefault, body: typographyDefault });setMessage("");}}>{tAdmin("Restablecer al 100 %")}</button>}
         </div>
-      </> : message ? <button type="button" onClick={() => {setMessage("");setLoadAttempt(loadAttempt + 1);}}>Reintentar</button> : <p role="status">Cargando tamaños…</p>}
+      </> : message ? <button type="button" onClick={() => {setMessage("");setLoadAttempt(loadAttempt + 1);}}>{tAdmin("Reintentar")}</button> : <p role="status">{tAdmin("Cargando tamaños…")}</p>}
       {message && <p role="status">{message}</p>}
     </section>
   );

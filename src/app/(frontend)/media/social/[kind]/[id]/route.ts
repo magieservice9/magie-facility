@@ -4,7 +4,7 @@ import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { isLocale } from "@/i18n/config";
+import { defaultLocale, isLocale } from "@/i18n/config";
 import { isActiveAdmin } from "@/access/roles";
 import { readPublicImage } from "@/lib/serve-public-image";
 import { cleanShareText, shareCopy, type ShareDesign } from "@/lib/share-copy";
@@ -40,7 +40,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ kind
   const { kind, id: rawId } = await params;
   const id = Number(rawId);
   const query = new URL(request.url).searchParams;
-  const requestedLocale = query.get("locale") || "es";
+  const requestedLocale = query.get("locale") || defaultLocale;
   if (!isLocale(requestedLocale) || !["page", "service", "default"].includes(kind) || !Number.isSafeInteger(id) || id < 0) return new Response(null, { status: 404 });
   const locale = requestedLocale;
   const preview = query.get("preview") === "1";

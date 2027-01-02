@@ -1,6 +1,10 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { createDatabaseConnector } from "@aws-amplifygen3/db-js";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { de } from "@payloadcms/translations/languages/de";
+import { fr } from "@payloadcms/translations/languages/fr";
+import { it } from "@payloadcms/translations/languages/it";
+import { localizeAdminConfig } from "./i18n/admin-config";
 import { es } from "@payloadcms/translations/languages/es";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,13 +71,13 @@ export default buildConfig({
     ServiceCategories,
     Services,
     Projects,
-  ],
-  globals: [CompanySettings, Navigation, SiteSettings, ContactPage],
+  ].map(localizeAdminConfig),
+  globals: [CompanySettings, Navigation, SiteSettings, ContactPage].map(localizeAdminConfig),
   editor: lexicalEditor(),
-  i18n: { fallbackLanguage: "es", supportedLanguages: { es } },
+  i18n: { fallbackLanguage: "de", supportedLanguages: { de, es, fr, it } },
   hooks: { afterError: [translateAdminErrors] },
   localization: {
-    locales: locales.map((code) => ({ code, label: localeLabels[code] })),
+    locales: [defaultLocale, ...locales.filter(code => code !== defaultLocale)].map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,
     fallback: false,
   },

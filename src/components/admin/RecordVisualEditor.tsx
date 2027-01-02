@@ -1,4 +1,6 @@
 'use client'
+import { useAdminText } from "@/components/admin/useAdminText";
+import { defaultLocale } from "@/i18n/config";
 
 import SiteTypographyPanel from './SiteTypographyPanel'
 import VisualEditorWorkspace from './VisualEditorWorkspace'
@@ -33,8 +35,9 @@ export function RecordVisualEditor({
   kind: RecordKind
   readOnly?: boolean
 }) {
+  const tAdmin = useAdminText()
   const { id } = useDocumentInfo()
-  const locale = useLocale()?.code || 'es'
+  const locale = useLocale()?.code || defaultLocale
   const { getData, getField, dispatchFields, setModified, disabled } = useForm()
   const [fields] = useAllFormFields()
   const processing = useFormProcessing(),
@@ -50,10 +53,10 @@ export function RecordVisualEditor({
   const locked = Boolean(readOnly || disabled || processing)
   const label =
     kind === 'service'
-      ? 'Servicio'
+      ? tAdmin("Servicio")
       : kind === 'project'
-        ? 'Trabajo realizado'
-        : 'Página de contenido'
+        ? tAdmin("Trabajo realizado")
+        : tAdmin("Página de contenido")
   const send = useCallback(() => {
     iframe.current?.contentWindow?.postMessage(
       {
@@ -142,8 +145,8 @@ export function RecordVisualEditor({
       visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
       editable={editable} onEditableChange={setEditable}
       settings={kind !== 'project' ? <>
-        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => setPanel(panel === 'socialPreview' ? undefined : 'socialPreview')}>Vista previa de redes sociales</button>
-        {kind === 'standard' && !locked && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
+        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => setPanel(panel === 'socialPreview' ? undefined : 'socialPreview')}>{tAdmin("Vista previa de redes sociales")}</button>
+        {kind === 'standard' && !locked && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>{tAdmin("Tipografía del sitio")}</button>}
       </> : undefined}
     >
       {visual && (
@@ -165,9 +168,7 @@ export function RecordVisualEditor({
               />
             ))}
           {!ready && (
-            <p className="why-visual-loading" role="status">
-              Cargando la ficha editable…
-            </p>
+            <p className="why-visual-loading" role="status"> {tAdmin("Cargando la ficha editable…")} </p>
           )}
           <div className="why-visual-workspace">
             {kind === 'standard' && typographyOpen && !locked && (
@@ -177,7 +178,7 @@ export function RecordVisualEditor({
               <iframe
                 ref={iframe}
                 key={`${kind}-${id}-${locale}`}
-                title={`${label} editable`}
+                title={`${tAdmin("Página editable")}: ${label}`}
                 src={`/${locale}/editor/${kind}/${id}`}
                 onLoad={() => {
                   setReady(false)

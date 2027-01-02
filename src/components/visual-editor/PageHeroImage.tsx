@@ -1,4 +1,5 @@
 'use client'
+import { usePreviewText } from "./usePreviewText";
 import {useEffect,useState} from 'react'
 import type {ComponentProps} from 'react'
 import type {Media} from '@/payload-types'
@@ -8,12 +9,13 @@ import BannerEditButton from './BannerEditButton'
 type PageImagePath = 'heroImage' | 'servicesContent.presentationImage'
 
 export function PageImageButton({path = 'heroImage'}: {path?: PageImagePath} = {}) {
+  const tAdmin = usePreviewText()
   const editor=usePageVisual()
   if (!editor?.editable) return null
   const openImage = () => editor.send({ type: 'image', path })
   return path === 'heroImage'
-    ? <BannerEditButton label="Cambiar fotografía del banner" onClick={openImage} />
-    : <button type="button" className="why-edit-image" onClick={openImage}>Cambiar imagen</button>
+    ? <BannerEditButton label={tAdmin("Cambiar fotografía del banner")} onClick={openImage} />
+    : <button type="button" className="why-edit-image" onClick={openImage}>{tAdmin("Cambiar imagen")}</button>
 }
 export default function PageHeroImage({editButton=true,path='heroImage',...props}:ComponentProps<typeof PublicImage> & {editButton?:boolean; path?: PageImagePath}) {
   const editor=usePageVisual()

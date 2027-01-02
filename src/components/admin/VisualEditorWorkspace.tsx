@@ -1,8 +1,11 @@
 'use client'
+import { useLocale, useTranslation } from '@payloadcms/ui'
+import { useAdminText } from "@/components/admin/useAdminText";
+import { defaultLocale } from "@/i18n/config";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useDocumentInfo, useDocumentTitle, useFormModified, useLocale } from '@payloadcms/ui'
+import { Link, useDocumentInfo, useDocumentTitle, useFormModified } from '@payloadcms/ui'
 import { ChevronDown, Maximize2, Minimize2, Monitor, Settings2, Smartphone } from 'lucide-react'
 
 type WorkspaceProps = {
@@ -26,9 +29,11 @@ export default function VisualEditorWorkspace({
   settings,
   children,
 }: WorkspaceProps) {
+  const tAdmin = useAdminText()
+  const { i18n } = useTranslation()
   const { id, collectionSlug, data, versionCount } = useDocumentInfo()
   const { title } = useDocumentTitle()
-  const locale = useLocale()?.code || 'es'
+  const locale = useLocale()?.code || defaultLocale
   const modified = useFormModified()
   const [expanded, setExpanded] = useState(false)
   const [moreOptions, setMoreOptions] = useState(false)
@@ -116,9 +121,9 @@ export default function VisualEditorWorkspace({
   }, [expanded, visual])
 
   const date = (value: unknown) => {
-    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return 'Sin información'
+    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return tAdmin("Sin información")
     return new Intl.DateTimeFormat(
-      locale,
+      i18n.language,
       { dateStyle: 'medium', timeStyle: 'short' },
     ).format(new Date(value))
   }
@@ -131,12 +136,10 @@ export default function VisualEditorWorkspace({
             <span className="visual-document-name" title={title}>
               {title}
             </span>
-            <span className="visual-document-date">
-              Modificado: {date(data?.updatedAt)}
+            <span className="visual-document-date"> {tAdmin("Modificado:")} {date(data?.updatedAt)}
             </span>
-            <span className="visual-document-date">Creado: {date(data?.createdAt)}</span>
-            <Link className="visual-document-versions" href={`/admin/collections/${collectionSlug}/${id}/versions`}>
-              Versiones ({versionCount})
+            <span className="visual-document-date">{tAdmin("Creado:")} {date(data?.createdAt)}</span>
+            <Link className="visual-document-versions" href={`/admin/collections/${collectionSlug}/${id}/versions`}> {tAdmin("Versiones (")}{versionCount})
             </Link>
           </div>,
           controlsHost,
@@ -144,12 +147,12 @@ export default function VisualEditorWorkspace({
       <h1 className="visual-workspace-title">{title}</h1>
       <div className="why-visual-toolbar">
         <div className="why-visual-status">
-          <strong>{visual ? 'Edición visual' : 'Formulario completo'}</strong>
+          <strong>{visual ? tAdmin("Edición visual") : tAdmin("Formulario completo")}</strong>
           <span>
-            {locale.toUpperCase()} · {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}
+            {locale.toUpperCase()} · {modified ? tAdmin("Cambios sin guardar") : tAdmin("Sin cambios pendientes")}
           </span>
         </div>
-        <div className="why-visual-tools" data-more-options={moreOptions} aria-label="Opciones del editor visual">
+        <div className="why-visual-tools" data-more-options={moreOptions} aria-label={tAdmin("Opciones del editor visual")}>
           <button
             type="button"
             className="why-visual-form-toggle"
@@ -158,19 +161,15 @@ export default function VisualEditorWorkspace({
               onVisualChange(!visual)
             }}
           >
-            {visual ? 'Ver formulario completo' : 'Volver a edición visual'}
+            {visual ? tAdmin("Ver formulario completo") : tAdmin("Volver a edición visual")}
           </button>
           {visual && (
             <>
-              <div className="why-visual-devices" role="group" aria-label="Tamaño de vista previa">
+              <div className="why-visual-devices" role="group" aria-label={tAdmin("Tamaño de vista previa")}>
                 <button type="button" aria-pressed={!mobile} onClick={() => onMobileChange(false)}>
-                  <Monitor aria-hidden="true" size={16} />
-                  Escritorio
-                </button>
+                  <Monitor aria-hidden="true" size={16} /> {tAdmin("Escritorio")} </button>
                 <button type="button" aria-pressed={mobile} onClick={() => onMobileChange(true)}>
-                  <Smartphone aria-hidden="true" size={16} />
-                  Móvil
-                </button>
+                  <Smartphone aria-hidden="true" size={16} /> {tAdmin("Móvil")} </button>
               </div>
               <button
                 type="button"
@@ -178,14 +177,12 @@ export default function VisualEditorWorkspace({
                 aria-pressed={!editable}
                 onClick={() => onEditableChange(!editable)}
               >
-                {editable ? 'Ver sin marcas' : 'Activar edición'}
+                {editable ? tAdmin("Ver sin marcas") : tAdmin("Activar edición")}
               </button>
               {settings && (
                 <details ref={settingsMenu} className="why-visual-settings">
                   <summary>
-                    <Settings2 aria-hidden="true" size={16} />
-                    Ajustes
-                    <ChevronDown aria-hidden="true" size={14} />
+                    <Settings2 aria-hidden="true" size={16} /> {tAdmin("Ajustes")} <ChevronDown aria-hidden="true" size={14} />
                   </summary>
                   <div
                     onClick={(event) => {
@@ -203,9 +200,7 @@ export default function VisualEditorWorkspace({
                   className="why-visual-more"
                   aria-expanded={moreOptions}
                   onClick={() => setMoreOptions(!moreOptions)}
-                >
-                  Más opciones
-                </button>
+                > {tAdmin("Más opciones")} </button>
               )}
               <button
                 ref={expandButton}
@@ -219,7 +214,7 @@ export default function VisualEditorWorkspace({
                 ) : (
                   <Maximize2 aria-hidden="true" size={16} />
                 )}
-                {expanded ? 'Reducir editor' : 'Ampliar editor'}
+                {expanded ? tAdmin("Reducir editor") : tAdmin("Ampliar editor")}
               </button>
             </>
           )}

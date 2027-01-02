@@ -1,4 +1,5 @@
 'use client'
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useEffect, useRef } from 'react'
 import {
@@ -101,6 +102,7 @@ export default function VisualFieldPanel({
   readOnly?: boolean
   sections?: { title: string; tabs: readonly string[]; fields?: readonly string[] }
 }) {
+  const tAdmin = useAdminText()
   const { getEntityConfig } = useConfig()
   const { docPermissions } = useDocumentInfo()
   const located = findField(
@@ -115,9 +117,15 @@ export default function VisualFieldPanel({
   if (!located) return null
   const { field, parentPath, parentSchemaPath, parentIndexPath, schemaPath } =
     located
+  // Identify tabs by the stable Spanish label, independently of the UI language.
+  const sourceLabel = (label: unknown) => {
+    if (typeof label === 'string') return label
+    if (label && typeof label === 'object' && 'es' in label && typeof label.es === 'string') return label.es
+    return ''
+  }
   const sectionTabs = sections && field.type === 'group'
     ? field.fields.flatMap((child) => child.type === 'tabs'
-      ? child.tabs.filter((tab) => typeof tab.label === 'string' && sections.tabs.includes(tab.label))
+      ? child.tabs.filter((tab) => sections.tabs.includes(sourceLabel(tab.label)))
       : [])
     : []
   return (
@@ -125,26 +133,22 @@ export default function VisualFieldPanel({
       className={sections
         ? 'why-visual-image-panel record-field-panel record-field-panel--sections'
         : 'why-visual-image-panel record-field-panel'}
-      aria-label={sections?.title ?? 'Editar contenido seleccionado'}
+      aria-label={sections ? tAdmin(sections.title) : tAdmin("Editar contenido seleccionado")}
     >
       <div>
         <h3>
-          {sections?.title ?? ('label' in field && typeof field.label === 'string'
-            ? field.label
-            : 'Editar contenido')}
+          {sections ? tAdmin(sections.title) : ('label' in field && sourceLabel(field.label)
+            ? tAdmin(sourceLabel(field.label))
+            : tAdmin("Editar contenido"))}
         </h3>
-        <button ref={close} type="button" onClick={onClose}>
-          Volver a la vista
-        </button>
+        <button ref={close} type="button" onClick={onClose}> {tAdmin("Volver a la vista")} </button>
       </div>
-      <p>
-        Guarda un borrador o publica para conservar los cambios.
-        {path.startsWith('home.') && ' Al añadir, quitar u ordenar tarjetas de Inicio, guarda y vuelve a abrir la página para actualizar su estructura.'}
+      <p> {tAdmin("Guarda un borrador o publica para conservar los cambios.")} {path.startsWith('home.') && tAdmin("Al añadir, quitar u ordenar tarjetas de Inicio, guarda y vuelve a abrir la página para actualizar su estructura.")}
       </p>
       <div className={sections ? 'record-field-panel__fields' : undefined} inert={readOnly || undefined}>
         {sectionTabs.length ? sectionTabs.map((tab) => (
-          <section className="record-field-panel__section" key={String(tab.label)}>
-            {tab.label !== sections?.title && <h4>{typeof tab.label === 'string' ? tab.label : null}</h4>}
+          <section className="record-field-panel__section" key={sourceLabel(tab.label)}>
+            {sourceLabel(tab.label) !== sections?.title && <h4>{tAdmin(sourceLabel(tab.label))}</h4>}
             <RenderFields
               fields={sections?.fields ? tab.fields.filter(child => 'name' in child && sections.fields!.includes(child.name)) : tab.fields}
               parentIndexPath=""

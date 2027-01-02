@@ -1,4 +1,5 @@
 'use client'
+import { defaultLocale } from "@/i18n/config";
 
 import { usePageVisual } from './PageVisualContext'
 import { isRecordAdminHref } from '@/lib/record-visual-editor'
@@ -22,7 +23,7 @@ export default function PageControl({
   if (path === 'projectsContent' && editor.page.pageDesign !== 'projects')
     return null
   if (!path) {
-    const href = `/admin/collections/${collection}/${id}?locale=${editor.locale || 'es'}`
+    const href = `/admin/collections/${collection}/${id}?locale=${editor.locale || defaultLocale}`
     return isRecordAdminHref(href) ? (
       <a
         className="record-edit-control"

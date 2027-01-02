@@ -1,5 +1,5 @@
 ﻿import { headers } from "next/headers";
-import { isLocale, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import {
   publicMenu,
   publicLanguageRoutes,
@@ -43,8 +43,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Layout({ children }: { children: ReactNode }) {
-  const requestedLocale = (await headers()).get("x-magie-locale") || "es";
-  const locale = isLocale(requestedLocale) ? requestedLocale : "es";
+  const requestedLocale = (await headers()).get("x-magie-locale") || defaultLocale;
+  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
   const settings = await publicTypography();
   return (
     <html lang={locale}>

@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { useListQuery } from "@payloadcms/ui";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ type PageOption = { key: string; label: string; ids: number[] };
 const matchingIds = (ids: number[]) => (ids.length ? ids : [-1]).map(String).sort().join(",");
 
 export default function MediaPageFilter() {
+  const tAdmin = useAdminText()
   const { query, refineListData } = useListQuery();
   const [options, setOptions] = useState<PageOption[]>([]);
   const [selected, setSelected] = useState("");
@@ -52,12 +54,12 @@ export default function MediaPageFilter() {
   }
 
   return <div className={styles.pageFilter}>
-    <label htmlFor="media-page-filter">Filtrar por página</label>
+    <label htmlFor="media-page-filter">{tAdmin("Filtrar por página")}</label>
     <select id="media-page-filter" value={active?.key ?? ""} disabled={loading || failed} onChange={event => void change(event.target.value)}>
-      <option value="">Todas las imágenes</option>
-      {options.map(option => <option value={option.key} key={option.key}>{option.label} ({option.ids.length})</option>)}
+      <option value="">{tAdmin("Todas las imágenes")}</option>
+      {options.map(option => <option value={option.key} key={option.key}>{option.key === "brand" ? tAdmin(option.label) : option.label} ({option.ids.length})</option>)}
     </select>
-    {loading && <span role="status">Cargando páginas…</span>}
-    {failed && <span role="alert">No se pudieron cargar las páginas. Recarga la biblioteca.</span>}
+    {loading && <span role="status">{tAdmin("Cargando páginas…")}</span>}
+    {failed && <span role="alert">{tAdmin("No se pudieron cargar las páginas. Recarga la biblioteca.")}</span>}
   </div>;
 }

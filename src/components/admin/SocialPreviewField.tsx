@@ -1,4 +1,6 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
+import { defaultLocale } from "@/i18n/config";
 import { useEffect, useState } from "react";
 import { FieldPathContext, useDocumentInfo, useField, useFormFields, useLocale } from "@payloadcms/ui";
 import { VersionedImageField } from "./VersionedImageField";
@@ -7,9 +9,10 @@ import { shareCopy, type ShareDesign } from "@/lib/share-copy";
 import "./social-preview.css";
 
 export default function SocialPreviewField() {
+  const tAdmin = useAdminText()
   const { id, collectionSlug } = useDocumentInfo();
-  const code = useLocale()?.code || "es";
-  const locale = isLocale(code) ? code : "es";
+  const code = useLocale()?.code || defaultLocale;
+  const locale = isLocale(code) ? code : defaultLocale;
   const service = collectionSlug === "services";
   const pageDesign = useFormFields(([fields]) => fields.pageDesign?.value);
   const design = (service ? "service" : pageDesign || "standard") as ShareDesign;
@@ -28,11 +31,11 @@ export default function SocialPreviewField() {
     return () => window.clearTimeout(timeout);
   }, [source]);
   return (
-    <section className="magie-social-preview" aria-label="Vista previa del enlace compartido">
-      <h3>Vista previa en redes sociales</h3>
-      <p>El título y la descripción de arriba se usan también al compartir el enlace. La imagen utiliza la portada del contenido y el logotipo de Datos de la empresa. Publica los cambios para actualizar la vista previa pública.</p>
+    <section className="magie-social-preview" aria-label={tAdmin("Vista previa del enlace compartido")}>
+      <h3>{tAdmin("Vista previa en redes sociales")}</h3>
+      <p>{tAdmin("El título y la descripción de arriba se usan también al compartir el enlace. La imagen utiliza la portada del contenido y el logotipo de Datos de la empresa. Publica los cambios para actualizar la vista previa pública.")}</p>
       <div className="magie-social-preview__card">
-        <img src={preview} alt="Imagen de vista previa del enlace" width={1200} height={630} />
+        <img src={preview} alt={tAdmin("Imagen de vista previa del enlace")} width={1200} height={630} />
         <div className="magie-social-preview__copy"><strong>{text.title}</strong><span>{text.description}</span></div>
       </div>
       <p className="magie-social-preview__counts">{text.title.length}/60 caracteres · {text.description.length}/150 caracteres</p>
@@ -41,23 +44,24 @@ export default function SocialPreviewField() {
 }
 
 export function SocialPreviewEditor({ readOnly, onClose }: { readOnly?: boolean; onClose: () => void }) {
+  const tAdmin = useAdminText()
   const { collectionSlug } = useDocumentInfo();
   const service = collectionSlug === "services";
   const mediaPath = service ? "coverImage" : "heroImage";
   const title = useField<string>({ path: "seoTitle" });
   const description = useField<string>({ path: "seoDescription" });
   return (
-    <section className="why-visual-image-panel magie-social-editor" aria-label="Editar vista previa de redes sociales">
+    <section className="why-visual-image-panel magie-social-editor" aria-label={tAdmin("Editar vista previa de redes sociales")}>
       <div>
-        <h3>Vista previa de redes sociales</h3>
-        <button type="button" className="why-visual-panel-close" onClick={onClose} aria-label="Cerrar vista previa"><span aria-hidden="true">×</span></button>
+        <h3>{tAdmin("Vista previa de redes sociales")}</h3>
+        <button type="button" className="why-visual-panel-close" onClick={onClose} aria-label={tAdmin("Cerrar vista previa")}><span aria-hidden="true">×</span></button>
       </div>
-      <label htmlFor="social-share-title">Título del enlace</label>
-      <input id="social-share-title" value={title.value || ""} onChange={event => title.setValue(event.target.value)} disabled={readOnly} maxLength={60} placeholder="Usar título automático" />
-      <label htmlFor="social-share-description">Descripción del enlace</label>
-      <textarea id="social-share-description" value={description.value || ""} onChange={event => description.setValue(event.target.value)} disabled={readOnly} maxLength={150} placeholder="Usar descripción automática" rows={3} />
+      <label htmlFor="social-share-title">{tAdmin("Título del enlace")}</label>
+      <input id="social-share-title" value={title.value || ""} onChange={event => title.setValue(event.target.value)} disabled={readOnly} maxLength={60} placeholder={tAdmin("Usar título automático")} />
+      <label htmlFor="social-share-description">{tAdmin("Descripción del enlace")}</label>
+      <textarea id="social-share-description" value={description.value || ""} onChange={event => description.setValue(event.target.value)} disabled={readOnly} maxLength={150} placeholder={tAdmin("Usar descripción automática")} rows={3} />
       <FieldPathContext value={mediaPath}>
-        <VersionedImageField path={mediaPath} schemaPath={`${collectionSlug}.${mediaPath}`} readOnly={readOnly} field={{ name: mediaPath, type: "upload", relationTo: "media", label: "Fotografía de portada para compartir" }} />
+        <VersionedImageField path={mediaPath} schemaPath={`${collectionSlug}.${mediaPath}`} readOnly={readOnly} field={{ name: mediaPath, type: "upload", relationTo: "media", label: tAdmin("Fotografía de portada para compartir") }} />
       </FieldPathContext>
       <SocialPreviewField />
     </section>

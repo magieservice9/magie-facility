@@ -1,4 +1,5 @@
 "use client";
+import { useAdminText } from "@/components/admin/useAdminText";
 
 import { Eye, EyeOff } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -6,8 +7,9 @@ import { createPortal } from "react-dom";
 import { adminPasswordRequirements } from "@/lib/admin-password";
 
 function PasswordVisibilityToggle({ input, label }: { input: HTMLInputElement; label: string }) {
+  const tAdmin = useAdminText()
   const [visible, setVisible] = useState(false);
-  const action = `${visible ? "Ocultar" : "Mostrar"} ${label}`;
+  const action = `${visible ? tAdmin("Ocultar") : tAdmin("Mostrar")} ${label}`;
   const Icon = visible ? EyeOff : Eye;
 
   useLayoutEffect(() => {
@@ -43,6 +45,7 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
   reset?: boolean;
   userForm?: boolean;
 }) {
+  const tAdmin = useAdminText()
   const anchor = useRef<HTMLSpanElement>(null);
   const [inputs, setInputs] = useState<HTMLInputElement[]>([]);
 
@@ -79,8 +82,8 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
     const field = input.closest(userForm ? ".field-type__wrap" : ".field-type");
     if (!field) return null;
     const label = reset || userForm
-      ? input.name === "confirm-password" ? "confirmación de contraseña" : "nueva contraseña"
-      : "contraseña";
+      ? input.name === "confirm-password" ? tAdmin("confirmación de contraseña") : tAdmin("nueva contraseña")
+      : tAdmin("contraseña");
     return createPortal(<PasswordVisibilityToggle input={input} label={label} />, field, input.id || input.name);
   });
 
@@ -93,7 +96,7 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
       <span hidden ref={anchor} />
       {controls}
       {passwordField && createPortal(
-        <div className="field-description">{adminPasswordRequirements}</div>,
+        <div className="field-description">{tAdmin(adminPasswordRequirements)}</div>,
         passwordField,
       )}
     </>

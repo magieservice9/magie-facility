@@ -1,8 +1,9 @@
 "use client";
 
+import { useTranslation } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { spanishAdminError } from "@/lib/admin-error-messages";
+import { localizedAdminError } from "@/lib/admin-error-messages";
 import "./admin-error-feedback.css";
 
 const fieldSelector = ".field-type.error, .field-error, [aria-invalid='true'], [data-admin-invalid='true']";
@@ -32,19 +33,19 @@ function invalidFields(area: ParentNode) {
   return fields;
 }
 
-function translateMessages() {
+function translateMessages(language: string) {
   for (const message of document.querySelectorAll<HTMLElement>(messageSelector)) {
     const walker = document.createTreeWalker(message, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const text = walker.currentNode;
       const original = text.nodeValue;
       if (!original?.trim()) continue;
-      const translated = spanishAdminError(original);
+      const translated = localizedAdminError(original, language);
       if (translated !== original) text.nodeValue = translated;
     }
     const tooltip = message.closest<HTMLElement>(".field-error");
     if (tooltip?.title) {
-      const translated = spanishAdminError(tooltip.title);
+      const translated = localizedAdminError(tooltip.title, language);
       if (translated !== tooltip.title) tooltip.title = translated;
     }
   }
@@ -58,6 +59,7 @@ function firstControl(field: HTMLElement): HTMLElement | undefined {
 
 export default function AdminErrorFeedback({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { i18n: { language } } = useTranslation();
   useEffect(() => {
     let frame = 0, timer = 0, sequence = 0;
     let deadline = 0, retryAfter = 0;
@@ -114,7 +116,7 @@ export default function AdminErrorFeedback({ children }: { children: ReactNode }
 
     function scan() {
       frame = 0;
-      translateMessages();
+      translateMessages(language);
       const allFields = invalidFields(document);
       syncAccessibility(allFields);
       const area = activeArea();
@@ -183,6 +185,6 @@ export default function AdminErrorFeedback({ children }: { children: ReactNode }
       cancelAnimationFrame(frame);
       for (const [input, previous] of labelled) restore(input, previous);
     };
-  }, [pathname]);
+  }, [pathname, language]);
   return <>{children}</>;
 }

@@ -1,3 +1,7 @@
+import { adminText } from '../i18n/admin'
+import { de } from '@payloadcms/translations/languages/de'
+import { it } from '@payloadcms/translations/languages/it'
+import { fr } from '@payloadcms/translations/languages/fr'
 import { en } from "@payloadcms/translations/languages/en";
 import { es } from "@payloadcms/translations/languages/es";
 
@@ -54,7 +58,7 @@ for (const namespace of ["error", "validation", "authentication", "fields"] as c
   }
 }
 
-export function spanishAdminError(message: string): string {
+function spanishAdminError(message: string): string {
   const trimmed = message.trim();
   const key = trimmed.toLowerCase().replace(/[.!]$/, "");
   const direct = common[key] || exactTranslations.get(key);
@@ -77,4 +81,33 @@ export function spanishAdminError(message: string): string {
     }
   }
   return message;
+}
+
+
+export function localizedAdminError(message: string, language: string) {
+  if (language === 'es') return spanishAdminError(message)
+  const duplicate = /^Esta imagen ya existe en Fotos y archivos: (.+) \(ID (\d+)\)\. Elige el archivo existente\.$/.exec(message)
+  if (duplicate) return [adminText("Esta imagen ya existe en Fotos y archivos:", language), duplicate[1], "(ID " + duplicate[2] + ").", adminText("Elige el archivo existente.", language)].join(" ")
+  const used = /^Este archivo se usa en (.+)\. Para cambiarlo en una sola ficha, selecciona otro archivo en esa ficha\.$/.exec(message)
+  if (used) return [adminText("Este archivo se usa en", language), adminText(used[1], language) + ".", adminText("Para cambiarlo en una sola ficha, selecciona otro archivo en esa ficha.", language)].join(" ")
+  const translated = adminText(message, language)
+  if (translated !== message) return translated
+  const target = language === 'fr' ? fr : language === 'it' ? it : de
+  const source = message.trim()
+  const commonMessage = common[source.toLowerCase().replace(/[.!]$/, '')]
+  if (commonMessage) return adminText(commonMessage, language)
+  for (const namespace of ['error', 'validation', 'authentication', 'fields'] as const) {
+    const output = target.translations[namespace] as Record<string, unknown>
+    for (const dictionary of [en, es]) {
+      const entries = dictionary.translations[namespace] as Record<string, unknown>
+      for (const [key, value] of Object.entries(entries)) {
+        if (typeof value !== 'string' || typeof output[key] !== 'string') continue
+        if (source === value) return output[key]
+        if (key.startsWith('followingFieldsInvalid') && source.startsWith(value)) {
+          return output[key] + source.slice(value.length)
+        }
+      }
+    }
+  }
+  return message
 }

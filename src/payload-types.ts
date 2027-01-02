@@ -101,7 +101,7 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale:
-    ('false' | 'none' | 'null') | false | null | ('es' | 'de' | 'fr' | 'it') | ('es' | 'de' | 'fr' | 'it')[];
+    ('false' | 'none' | 'null') | false | null | ('de' | 'es' | 'fr' | 'it') | ('de' | 'es' | 'fr' | 'it')[];
   globals: {
     'company-settings': CompanySetting;
     navigation: Navigation;
@@ -116,7 +116,7 @@ export interface Config {
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
-  locale: 'es' | 'de' | 'fr' | 'it';
+  locale: 'de' | 'es' | 'fr' | 'it';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -192,7 +192,7 @@ export interface Page {
   home?:
     | {
         /**
-         * Arrastra un video aquí o pulsa para seleccionarlo desde tu dispositivo. Acepta MP4 y WebM. Si lo dejas vacío, seguirá apareciendo el video actual de MAGIE. Se guarda por idioma.
+         * MP4 oder WebM ablegen oder auswählen. Ohne Datei bleibt das bisherige MAGIE-Video. Pro Sprache gespeichert.
          */
         heroVideo?: (number | null) | HomeVideo;
         headline?: string | null;
@@ -323,12 +323,12 @@ export interface Page {
     bannerSubtitle?: string | null;
     introTitle?: string | null;
     /**
-     * Si lo dejas vacío, se muestra el Contenido que ya escribiste en esta página.
+     * Bei leerem Feld erscheint der bestehende Seiteninhalt.
      */
     introText?: string | null;
     introMedia?: ('images' | 'video') | null;
     /**
-     * Pega el enlace HTTPS de un video de YouTube. Se reproducirá automáticamente sin sonido, con controles propios del reproductor.
+     * HTTPS-Link eines YouTube-Videos einfügen. Automatische, stumme Wiedergabe mit Steuerelementen.
      */
     introVideoUrl?: string | null;
     firstImage?: (number | null) | Media;
@@ -337,12 +337,12 @@ export interface Page {
     statsEnabled?: boolean | null;
     statsTitle?: string | null;
     /**
-     * Puedes escribir una cifra como +5.
+     * Zahlen wie +5 sind möglich.
      */
     experienceValue?: string | null;
     experienceLabel?: string | null;
     /**
-     * La tarjeta de ciudades se muestra cuando este campo tiene un valor.
+     * Die Städtekarte erscheint bei ausgefülltem Feld.
      */
     citiesValue?: string | null;
     citiesLabel?: string | null;
@@ -361,7 +361,7 @@ export interface Page {
     visionTitle?: string | null;
     vision?: string | null;
     /**
-     * Hasta que marques esta opción se mostrará una nota de contenido provisional.
+     * Bis zur Bestätigung erscheint ein Hinweis auf vorläufige Inhalte.
      */
     approved?: boolean | null;
   };
@@ -409,12 +409,12 @@ export interface Page {
     ctaTitle?: string | null;
     ctaDescription?: string | null;
     /**
-     * Mientras esté desmarcado, la página identifica estos textos como propuesta pendiente de validación.
+     * Ohne Bestätigung werden die Texte als vorläufig gekennzeichnet.
      */
     reviewed?: boolean | null;
   };
   /**
-   * El teléfono, WhatsApp, correo, dirección del mapa y perfiles se editan en Datos de la empresa.
+   * Telefon, WhatsApp, E-Mail, Kartenadresse und Profile unter Unternehmensdaten bearbeiten.
    */
   contact?: {
     eyebrow?: string | null;
@@ -423,7 +423,7 @@ export interface Page {
     sideTitle?: string | null;
     sideDescription?: string | null;
     /**
-     * Muestra la animación y los pasos de la visita. Esta opción se comparte entre los cuatro idiomas.
+     * Animation und Besuchsschritte in allen vier Sprachen anzeigen.
      */
     showVisit?: boolean | null;
     visitTitle?: string | null;
@@ -432,14 +432,14 @@ export interface Page {
     visitStepReview?: string | null;
     visitStepQuote?: string | null;
     /**
-     * Puedes mostrar el mapa junto con la visita o por separado. Ocultarlo conserva su enlace y dirección. Configura el lugar y la visibilidad de la dirección escrita en Datos de la empresa → Contacto.
+     * Die Karte ist auch separat nutzbar. Link und Adresse bleiben beim Ausblenden erhalten. Standort und Adressanzeige unter Unternehmensdaten → Kontakt ändern.
      */
     showMap?: boolean | null;
     mapTitle?: string | null;
     formTitle?: string | null;
     formDescription?: string | null;
     /**
-     * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+     * Besucher prüfen und senden die Anfrage per WhatsApp oder E-Mail. Keine Speicherung und kein automatischer Versand. Empfänger unter Unternehmensdaten festlegen.
      */
     submissionChannel: 'whatsapp' | 'email';
     buttonLabel?: string | null;
@@ -457,7 +457,7 @@ export interface Page {
     showFaq?: boolean | null;
     faqTitle?: string | null;
     /**
-     * Añade, ordena o elimina preguntas. Revisa las respuestas para que reflejen las condiciones reales de MAGIE. Cada idioma tiene su propia lista.
+     * Fragen hinzufügen, ordnen oder entfernen. Antworten mit MAGIE abgleichen. Jede Sprache hat eine eigene Liste.
      */
     faqs?:
       | {
@@ -485,11 +485,11 @@ export interface Page {
     heroTitle?: string | null;
     heroSubtitle?: string | null;
     /**
-     * Entre 0,45 y 0,85. Un valor mayor oscurece más la fotografía para facilitar la lectura.
+     * Von 0,45 bis 0,85. Höhere Werte verdunkeln das Bild für bessere Lesbarkeit.
      */
     heroOverlay?: number | null;
     /**
-     * Solo se aplica en escritorio. Se desactiva cuando el visitante prefiere movimiento reducido.
+     * Nur auf dem Desktop und bei aktivierten Bewegungen.
      */
     heroParallax?: boolean | null;
     presentationImage?: (number | null) | Media;
@@ -506,7 +506,7 @@ export interface Page {
     quoteText?: string | null;
     quoteLabel?: string | null;
     /**
-     * Mensaje que recibirá la empresa cuando el visitante abra WhatsApp. El número se configura en Datos de la empresa.
+     * WhatsApp-Nachricht an die Firma. Nummer unter Unternehmensdaten festlegen.
      */
     quoteMessage?: string | null;
   };
@@ -518,7 +518,7 @@ export interface Page {
     servicesLabel?: string | null;
     projectContactLabel?: string | null;
     /**
-     * Prefijo del mensaje cuando el visitante solicita una cotización similar; el nombre del trabajo se añade al final.
+     * Nachrichtenanfang bei ähnlichen Offerten. Der Projektname wird angehängt.
      */
     projectQuoteMessage?: string | null;
     relatedMediaLabel?: string | null;
@@ -530,11 +530,11 @@ export interface Page {
     contactLabel?: string | null;
   };
   /**
-   * Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.
+   * Alle veröffentlichten Dienstleistungen mit Fotos und Links automatisch anzeigen.
    */
   showServices?: boolean | null;
   /**
-   * Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.
+   * Seitentext mit Titeln, Listen und Links verfassen. Entwurf speichern oder veröffentlichen.
    */
   content?: {
     root: {
@@ -558,7 +558,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Las imágenes nuevas se optimizan a WebP (máximo 1920 × 1080 px, 10 MB de subida) y reciben un enfoque automático. Puedes reutilizarlas y ajustar su encuadre sin recortar el archivo almacenado.
+ * Neue Bilder werden in WebP umgewandelt (max. 1920 × 1080 px, Upload bis 10 MB) und automatisch fokussiert. Der Ausschnitt ist ohne Änderung der gespeicherten Datei anpassbar.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -566,7 +566,7 @@ export interface Page {
 export interface Media {
   id: number;
   /**
-   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
+   * Datei behalten, auch wenn sie nicht mehr verwendet wird.
    */
   keepInLibrary?: boolean | null;
   unusedSince?: string | null;
@@ -601,7 +601,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Videos que puedes elegir para la portada de Inicio.
+ * Videos für das Titelbild der Startseite.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-videos".
@@ -609,7 +609,7 @@ export interface Media {
 export interface HomeVideo {
   id: number;
   /**
-   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
+   * Datei behalten, auch wenn sie nicht mehr verwendet wird.
    */
   keepInLibrary?: boolean | null;
   unusedSince?: string | null;
@@ -633,7 +633,7 @@ export interface ExternalMedia {
   id: number;
   title: string;
   /**
-   * Pega el enlace HTTPS de la publicación. El archivo seguirá alojado en la plataforma original.
+   * HTTPS-Link einfügen. Die Datei bleibt auf der ursprünglichen Plattform.
    */
   url: string;
   updatedAt: string;
@@ -664,7 +664,7 @@ export interface Service {
   title: string;
   slug?: string | null;
   /**
-   * Selecciona el grupo al que pertenece este servicio.
+   * Wählen Sie die Gruppe für diese Dienstleistung.
    */
   category: number | ServiceCategory;
   summary?: string | null;
@@ -693,7 +693,7 @@ export interface Service {
   gallery?: (number | Media)[] | null;
   externalMedia?: (number | ExternalMedia)[] | null;
   /**
-   * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
+   * Auf der Startseite hervorheben. Im vollständigen Katalog erscheinen alle veröffentlichten Dienstleistungen.
    */
   featured?: boolean | null;
   sortOrder?: number | null;
@@ -715,7 +715,7 @@ export interface Project {
   services?: (number | Service)[] | null;
   gallery?: (number | Media)[] | null;
   /**
-   * Pega enlaces de YouTube, Vimeo, Facebook, Instagram o TikTok. Los videos aparecen antes que las fotos.
+   * Links von YouTube, Vimeo, Facebook, Instagram oder TikTok einfügen. Videos erscheinen vor Fotos.
    */
   externalMedia?: (number | ExternalMedia)[] | null;
   featured?: boolean | null;
@@ -1466,7 +1466,7 @@ export interface CompanySetting {
   googleMapsAddressMode?: ('address' | 'map-only') | null;
   googleMapsAddressReviewedFor?: string | null;
   /**
-   * Texto que se muestra debajo del mapa. Puedes corregirlo sin mover el punto seleccionado.
+   * Text unter der Karte. Änderungen verschieben den gewählten Punkt nicht.
    */
   address?: string | null;
   postalCode?: string | null;
@@ -1476,7 +1476,7 @@ export interface CompanySetting {
   createdAt?: string | null;
 }
 /**
- * Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.
+ * Links in Kopf- und Fusszeile aller Seiten ordnen.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
@@ -1484,21 +1484,21 @@ export interface CompanySetting {
 export interface Navigation {
   id: number;
   /**
-   * Elige la página publicada que se mostrará al abrir el sitio.
+   * Veröffentlichte Startseite auswählen.
    */
   homePage?: (number | null) | Page;
   menuItems?:
     | {
         /**
-         * Elige una sección fija del sitio (ej. Trabajos realizados, Contacto) o «Una página que he creado».
+         * Festen Bereich (z. B. Referenzen, Kontakt) oder «Eigene Seite» wählen.
          */
         destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'why' | 'page';
         /**
-         * Obligatorio si elegiste «Una página que he creado». En secciones fijas déjalo vacío para abrir su página propia (ej. /es/trabajos).
+         * Pflichtfeld für eigene Seiten. Für feste Bereiche leer lassen, um die zugehörige Seite zu öffnen.
          */
         page?: (number | null) | Page;
         /**
-         * Déjalo vacío para usar automáticamente el nombre de la página.
+         * Leer lassen, um den Seitennamen zu verwenden.
          */
         menuLabel?: string | null;
         id?: string | null;
@@ -1512,14 +1512,14 @@ export interface Navigation {
       }[]
     | null;
   /**
-   * Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma.
+   * Dieser Text steht unten auf allen Seiten und kann pro Sprache bearbeitet werden.
    */
   footerText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Ajustes generales del sitio. Los cambios se ven en la vista previa y se aplican al guardar.
+ * Allgemeine Einstellungen. Vorschau sofort, Anwendung beim Speichern.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -1527,15 +1527,15 @@ export interface Navigation {
 export interface SiteSetting {
   id: number;
   /**
-   * Ícono de reserva para la pestaña del navegador cuando no hay un logotipo seleccionado en Datos de la empresa.
+   * Ersatzsymbol für den Browser-Tab, falls kein Firmenlogo ausgewählt ist.
    */
   favicon?: (number | null) | Media;
   /**
-   * Este es el primer mensaje que se escribe automáticamente cuando alguien abre WhatsApp desde el sitio.
+   * Diese Nachricht wird beim Öffnen von WhatsApp über die Website vorab ausgefüllt.
    */
   whatsappDefaultMessage?: string | null;
   /**
-   * Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.
+   * Grössen in Prozent. Vorschau im visuellen Editor jeder Seite.
    */
   typography?: {
     scale?: number | null;
@@ -1557,7 +1557,7 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
- * Edita el diseño de Contacto. El logotipo, teléfono, correo y perfiles se gestionan en Datos de la empresa.
+ * Kontaktseite gestalten. Logo, Telefon, E-Mail und Profile unter Unternehmensdaten verwalten.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-page".
@@ -1572,7 +1572,7 @@ export interface ContactPage {
   formTitle?: string | null;
   formDescription?: string | null;
   /**
-   * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+   * Besucher prüfen und senden die Anfrage per WhatsApp oder E-Mail. Keine Speicherung und kein automatischer Versand. Empfänger unter Unternehmensdaten festlegen.
    */
   submissionChannel: 'whatsapp' | 'email';
   buttonLabel?: string | null;

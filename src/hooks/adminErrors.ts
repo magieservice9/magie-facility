@@ -1,12 +1,13 @@
 import type { Config } from "payload";
-import { spanishAdminError } from "../lib/admin-error-messages";
+import { localizedAdminError } from "../lib/admin-error-messages";
 
 type AfterErrorHook = NonNullable<NonNullable<Config["hooks"]>["afterError"]>[number];
 
 export const translateAdminErrors: AfterErrorHook = ({ collection, error, req, result }) => {
   if (!result) return;
+  const translate = (text: string) => localizedAdminError(text, req.i18n.language);
   const errors = result.errors?.map(entry => {
-    const message = entry.message ? spanishAdminError(entry.message) : undefined;
+    const message = entry.message ? translate(entry.message) : undefined;
     const existing = entry.data?.errors;
     if (Array.isArray(existing)) {
       return {
@@ -15,7 +16,7 @@ export const translateAdminErrors: AfterErrorHook = ({ collection, error, req, r
         data: {
           ...entry.data,
           errors: existing.map(field => typeof field?.message === "string"
-            ? { ...field, message: spanishAdminError(field.message) } : field),
+            ? { ...field, message: translate(field.message) } : field),
         },
       };
     }
